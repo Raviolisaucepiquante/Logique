@@ -1,6 +1,11 @@
 # Logique
 
-Application web pour apprendre la logique formelle, sur le modèle de Duolingo : leçons courtes, retour immédiat, répétition espacée, chapitres à maîtriser.
+Application web pour tous mes apprentissages, sur le modèle de Duolingo : leçons courtes, retour immédiat, répétition espacée, progression à débloquer. Deux matières pour l'instant :
+
+- **Logique formelle** : de la logique propositionnelle à la logique modale (8 chapitres) ;
+- **Népalais** : parcours par thèmes, écriture devanagari, grammaire et vocabulaire.
+
+L'accueil propose le choix de la matière. Toutes partagent le même moteur : XP, série de jours, cœurs, répétition espacée, carnet d'erreurs, synchronisation.
 
 ## Lancer
 
@@ -38,16 +43,52 @@ Connexion par Google ou par lien e-mail, sauvegarde en ligne avec Supabase, fusi
 
 Mise en place pas à pas : [docs/SUPABASE.md](docs/SUPABASE.md). Aucune clé dans le dépôt : `.env.local` en local (modèle : `.env.example`), secrets GitHub pour la version publiée.
 
+## Module Népalais
+
+Quatre onglets :
+
+| Onglet | Contenu (V1) | Fichiers |
+|---|---|---|
+| Parcours | Unité 1 « Salutations et politesse », unité 2 « Se présenter » (4 leçons + test chacune) | `public/content/nepali/u1.json`, `u2.json` |
+| Caractères | 6 étapes, 15 leçons : voyelles, consonnes, matras, ं ँ ः ्, conjointes, chiffres, lecture de mots | `car1.json` … `car6.json`, générés par `scripts/gen-nepali-script.mjs` |
+| Grammaire | 6 fiches + exercices : ordre SOV et हो/छ, pronoms et politesse, questions, négation, possessif -को, postpositions -मा/-बाट | `gram1.json` |
+| Vocabulaire | 79 mots par thème et niveau de fréquence, en cartes à répétition espacée | `lexique.json` |
+
+- **Lexique commun** : chaque mot (`id`, `ne`, `rom`, `fr`, `alt`, `theme`, `freq`, `audio`…) n'est décrit qu'une fois. Une leçon liste les mots qu'elle introduit (`words`) : à la fin de la leçon, ils rejoignent automatiquement les cartes de vocabulaire.
+- **Sections** : déclarées dans `index.json` (`sections`) ; chaque chapitre indique la sienne (`section`). Le déblocage se fait section par section ; une section `free` (la grammaire) est entièrement ouverte.
+- **Romanisation** affichable ou masquable (bouton « abc » pendant les exercices, ou Réglages). Style des manuels : ā ī ū, ṭ ḍ ṇ, ś ṣ, c = च, ch = छ, ã ĩ ũ.
+- **Réponses tolérantes** (`src/lang/match.ts`) : népali en devanagari ou en romanisation (accents facultatifs, aa = ā, chh = ch, sh = s…), ँ = ं, ponctuation et danda ignorés ; une faute de frappe tolérée dans les réponses longues (la forme exacte est alors rappelée).
+- **Clavier devanagari** à l'écran, avec la romanisation sous chaque touche.
+- **Audio** : synthèse vocale du navigateur si une voix népalaise (`ne`, `ne-NP`) existe sur l'appareil ; sinon les exercices d'écoute sont masqués. Le champ `audio` (chemin relatif à `public/content/nepali/`) est prévu pour de vrais enregistrements.
+- **Signaler une erreur** : drapeau en haut de chaque exercice (toutes matières). Les signalements sont enregistrés sur l'appareil ; Réglages > Signalements pour les relire, les supprimer ou les exporter.
+
+Exercices de langue :
+
+| type | rôle |
+|---|---|
+| `translate` | traduire en écrivant (`from` : `ne` ou `fr`, variantes dans `accept`) |
+| `wordbank` | construire la phrase avec des étiquettes (pièges dans `distractors`, au format `devanagari\|romanisation` pour le népali) |
+| `pairs` | associer des mots du lexique (`words`) |
+| `choose` | choisir la bonne traduction |
+| `cloze` | compléter le trou `___` |
+| `listen` | écouter et reconstruire la phrase (masqué sans voix ni fichier audio) |
+| `glyph` | lire un caractère ou un mot (`to-rom`, `from-rom`, `type`) |
+| `vocab` | carte de vocabulaire (créée automatiquement pour chaque mot du lexique) |
+
+Ajouter une unité : écrire `u3.json` sur le modèle de `u2.json` (avec `"section": "parcours"`), ajouter ses nouveaux mots à `lexique.json`, déclarer le fichier dans `index.json`, puis `npm test`. Les tests vérifient notamment : identifiants uniques, champs obligatoires, mots connus du lexique, même nombre de mots en devanagari et en romanisation, bonne réponse cohérente avec la phrase, pièges absents de la réponse, au moins 5 exercices par leçon même sans voix.
+
 ## Organisation
 
 ```
 public/content/            contenu (JSON), modifiable sans toucher au code
   index.json               liste des modules et de leurs chapitres
   logique/ch0.json …       un fichier par chapitre
+  nepali/                  lexique, unités, caractères, grammaire
 src/logic/formula.ts       analyse, affichage, évaluation et équivalence des formules
 src/core/                  types du contenu, correction, progression, répétition espacée, session de leçon
 src/ui/                    écrans, lecteur de leçon, clavier de symboles
 src/ui/exercises/          un fichier par type d'exercice + registre (index.ts)
+src/lang/                  langues : comparaison tolérante des réponses, voix, accès au lexique
 tests/                     tests du moteur et validation du contenu
 ```
 
@@ -59,7 +100,7 @@ tests/                     tests du moteur et validation du contenu
 
 Les identifiants d'exercice (`id`) servent à la répétition espacée : ne pas les changer une fois publiés.
 
-## Ajouter un module (métaphysique, scolastique…)
+## Ajouter une matière (métaphysique, scolastique…)
 
 Ajouter une entrée dans `index.json` avec un nouvel `id`, puis créer le dossier `public/content/<id>/`. La progression est déjà rangée par module.
 

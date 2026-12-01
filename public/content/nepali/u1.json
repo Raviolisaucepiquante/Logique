@@ -1,0 +1,127 @@
+{
+  "id": "u1",
+  "title": "Salutations et politesse",
+  "summary": "Dire bonjour, merci, oui, non ; demander comment ça va ; demander de répéter.",
+  "section": "parcours",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Namaste",
+      "words": ["namaste", "dhanyabad", "ho", "hoina"],
+      "cours": [
+        {
+          "title": "नमस्ते : bonjour et au revoir",
+          "body": "**नमस्ते** (*namaste*) se dit à toute heure, pour saluer comme pour partir, en joignant les mains devant la poitrine.\n\n**धन्यवाद** (*dhanyavād*) veut dire « merci ». Entre proches, on remercie peu à voix haute : un sourire suffit souvent.",
+          "examples": [
+            { "ne": "नमस्ते", "rom": "namaste", "fr": "Bonjour / au revoir" },
+            { "ne": "धन्यवाद", "rom": "dhanyavād", "fr": "Merci" }
+          ]
+        },
+        {
+          "title": "Oui et non",
+          "body": "**हो** (*ho*) : « oui, c'est ça ». **होइन** (*hoina*) : « non, ce n'est pas ça ».\n\nCe sont en fait des formes du verbe « être » : on les retrouvera dans les phrases.",
+          "examples": [
+            { "ne": "हो", "rom": "ho", "fr": "Oui (c'est ça)" },
+            { "ne": "होइन", "rom": "hoina", "fr": "Non (ce n'est pas ça)" }
+          ]
+        }
+      ],
+      "exercises": [
+        { "id": "u1-l1-1", "type": "choose", "from": "ne", "ne": "नमस्ते", "rom": "namaste", "fr": "Bonjour", "choices": ["Bonjour", "Merci", "Oui", "Non"], "answer": 0 },
+        { "id": "u1-l1-2", "type": "choose", "from": "ne", "ne": "धन्यवाद", "rom": "dhanyavād", "fr": "Merci", "choices": ["Merci", "Bonjour", "Pardon", "Non"], "answer": 0 },
+        { "id": "u1-l1-3", "type": "choose", "from": "fr", "ne": "हो", "rom": "ho", "fr": "Oui (c'est ça)", "choices": ["हो|ho", "होइन|hoina", "नमस्ते|namaste", "धन्यवाद|dhanyavād"], "answer": 0 },
+        { "id": "u1-l1-4", "type": "pairs", "words": ["namaste", "dhanyabad", "ho", "hoina"] },
+        { "id": "u1-l1-5", "type": "translate", "from": "ne", "ne": "होइन", "rom": "hoina", "fr": "Non", "accept": ["non ce n'est pas ça", "ce n'est pas ça"] },
+        { "id": "u1-l1-6", "type": "translate", "from": "fr", "ne": "धन्यवाद", "rom": "dhanyavād", "fr": "Merci", "accept": ["dhanyabad", "dhanyabaad", "dhanyawad"] },
+        { "id": "u1-l1-7", "type": "listen", "ne": "नमस्ते", "rom": "namaste", "fr": "Bonjour", "distractors": ["धन्यवाद|dhanyavād", "हो|ho"] },
+        { "id": "u1-l1-8", "type": "wordbank", "from": "fr", "ne": "हो, धन्यवाद।", "rom": "ho, dhanyavād.", "fr": "Oui, merci.", "distractors": ["होइन|hoina", "नमस्ते|namaste"] }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Comment ça va ?",
+      "words": ["tapai", "tapailai", "kasto", "cha", "malai", "thik", "sanchai", "ma", "chu", "hunuhuncha"],
+      "cours": [
+        {
+          "title": "Demander des nouvelles",
+          "body": "La question la plus courante : **तपाईंलाई कस्तो छ?** (*tapāī̃lāī kasto cha?*), mot à mot « à vous, comment est-ce ? ».\n\nRéponse : **मलाई ठीक छ** (*malāī ṭhīk cha*), « pour moi, ça va ».\n\nAutre façon : **सन्चै हुनुहुन्छ?** (« vous allez bien ? ») → **सन्चै छु** (« je vais bien »).",
+          "examples": [
+            { "ne": "तपाईंलाई कस्तो छ?", "rom": "tapāī̃lāī kasto cha?", "fr": "Comment allez-vous ?" },
+            { "ne": "मलाई ठीक छ।", "rom": "malāī ṭhīk cha.", "fr": "Je vais bien." }
+          ]
+        },
+        {
+          "title": "Le verbe à la fin",
+          "body": "En népali, **le verbe vient toujours en dernier** : छ (*cha*), छु (*chu*), हुनुहुन्छ (*hunuhuncha*)…\n\nLe signe **।** (danda) marque la fin d'une phrase, comme notre point."
+        }
+      ],
+      "exercises": [
+        { "id": "u1-l2-1", "type": "choose", "from": "ne", "ne": "तपाईंलाई कस्तो छ?", "rom": "tapāī̃lāī kasto cha?", "fr": "Comment allez-vous ?", "choices": ["Comment allez-vous ?", "Où êtes-vous ?", "Qui êtes-vous ?"], "answer": 0 },
+        { "id": "u1-l2-2", "type": "wordbank", "from": "fr", "ne": "मलाई ठीक छ।", "rom": "malāī ṭhīk cha.", "fr": "Je vais bien.", "distractors": ["कस्तो|kasto", "हो|ho"] },
+        { "id": "u1-l2-3", "type": "cloze", "ne": "मलाई ___ छ।", "rom": "malāī ___ cha.", "fr": "Je vais bien.", "choices": ["ठीक|ṭhīk", "कस्तो|kasto", "नमस्ते|namaste"], "answer": 0 },
+        { "id": "u1-l2-4", "type": "pairs", "words": ["tapai", "ma", "kasto", "thik"] },
+        { "id": "u1-l2-5", "type": "translate", "from": "ne", "ne": "म सन्चै छु।", "rom": "ma sancai chu.", "fr": "Je vais bien.", "accept": ["je suis en bonne santé", "ça va", "je vais bien merci"] },
+        { "id": "u1-l2-6", "type": "wordbank", "from": "ne", "ne": "तपाईं सन्चै हुनुहुन्छ?", "rom": "tapāī̃ sancai hunuhuncha?", "fr": "Vous allez bien ?", "distractors": ["merci", "je"] },
+        { "id": "u1-l2-7", "type": "listen", "ne": "तपाईंलाई कस्तो छ?", "rom": "tapāī̃lāī kasto cha?", "fr": "Comment allez-vous ?", "distractors": ["मलाई|malāī", "ठीक|ṭhīk"] },
+        { "id": "u1-l2-8", "type": "translate", "from": "fr", "ne": "मलाई ठीक छ।", "rom": "malāī ṭhīk cha.", "fr": "Je vais bien.", "accept": ["म सन्चै छु", "ma sancai chu", "ma sanchai chhu", "malai thik chha"] },
+        { "id": "u1-l2-9", "type": "choose", "from": "fr", "ne": "कस्तो", "rom": "kasto", "fr": "comment", "choices": ["कस्तो|kasto", "ठीक|ṭhīk", "छ|cha", "मलाई|malāī"], "answer": 0 }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Politesse",
+      "words": ["namaskar", "hajur", "maph", "pheri-bhetaula"],
+      "cours": [
+        {
+          "title": "Être poli",
+          "body": "- **नमस्कार** (*namaskār*) : bonjour, plus formel que नमस्ते.\n- **हजुर** (*hajur*) : « oui » très poli, ou « pardon ? » quand on n'a pas entendu.\n- **माफ गर्नुहोस्** (*māph garnuhos*) : « excusez-moi ».\n- **फेरि भेटौँला** (*pheri bheṭaũlā*) : « à bientôt » (mot à mot : « nous nous reverrons »).",
+          "examples": [
+            { "ne": "माफ गर्नुहोस्।", "rom": "māph garnuhos.", "fr": "Excusez-moi." },
+            { "ne": "फेरि भेटौँला!", "rom": "pheri bheṭaũlā!", "fr": "À bientôt !" }
+          ]
+        }
+      ],
+      "exercises": [
+        { "id": "u1-l3-1", "type": "choose", "from": "ne", "ne": "माफ गर्नुहोस्।", "rom": "māph garnuhos.", "fr": "Excusez-moi.", "choices": ["Excusez-moi.", "À bientôt.", "Bienvenue.", "Merci."], "answer": 0 },
+        { "id": "u1-l3-2", "type": "pairs", "words": ["namaskar", "hajur", "maph", "pheri-bhetaula", "dhanyabad"] },
+        { "id": "u1-l3-3", "type": "choose", "from": "fr", "ne": "फेरि भेटौँला", "rom": "pheri bheṭaũlā", "fr": "À bientôt", "choices": ["फेरि भेटौँला|pheri bheṭaũlā", "माफ गर्नुहोस्|māph garnuhos", "नमस्कार|namaskār"], "answer": 0 },
+        { "id": "u1-l3-4", "type": "translate", "from": "ne", "ne": "हजुर?", "rom": "hajur?", "fr": "Pardon ?", "accept": ["oui", "comment", "pardon"] },
+        { "id": "u1-l3-5", "type": "wordbank", "from": "fr", "ne": "नमस्कार, धन्यवाद।", "rom": "namaskār, dhanyavād.", "fr": "Bonjour, merci.", "distractors": ["हजुर|hajur", "होइन|hoina"] },
+        { "id": "u1-l3-6", "type": "listen", "ne": "फेरि भेटौँला।", "rom": "pheri bheṭaũlā.", "fr": "À bientôt.", "distractors": ["माफ|māph", "नमस्ते|namaste"] },
+        { "id": "u1-l3-7", "type": "translate", "from": "fr", "ne": "माफ गर्नुहोस्।", "rom": "māph garnuhos.", "fr": "Excusez-moi.", "accept": ["maaf garnuhos", "maph garnus", "maaf garnus"] },
+        { "id": "u1-l3-8", "type": "choose", "from": "ne", "ne": "नमस्कार", "rom": "namaskār", "fr": "Bonjour (formel)", "choices": ["Bonjour (formel)", "Merci beaucoup", "Au revoir, à demain"], "answer": 0 }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Je n'ai pas compris",
+      "words": ["bujhe", "bujhina", "pheri", "bistarai", "bhannuhos"],
+      "cours": [
+        {
+          "title": "Se faire comprendre",
+          "body": "Les phrases de survie du débutant :\n- **बुझेँ** (*bujhẽ*) : j'ai compris.\n- **बुझिनँ** (*bujhinã*) : je n'ai pas compris.\n- **फेरि भन्नुहोस्** (*pheri bhannuhos*) : répétez, s'il vous plaît (mot à mot « dites encore »).\n- **बिस्तारै भन्नुहोस्** (*bistārai bhannuhos*) : parlez lentement, s'il vous plaît.\n\nLa terminaison **-नुहोस्** (*-nuhos*) rend une demande polie.",
+          "examples": [
+            { "ne": "बुझिनँ। फेरि भन्नुहोस्।", "rom": "bujhinã. pheri bhannuhos.", "fr": "Je n'ai pas compris. Répétez, s'il vous plaît." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "id": "u1-l4-1", "type": "choose", "from": "ne", "ne": "बुझिनँ।", "rom": "bujhinã.", "fr": "Je n'ai pas compris.", "choices": ["Je n'ai pas compris.", "J'ai compris.", "Répétez."], "answer": 0 },
+        { "id": "u1-l4-2", "type": "pairs", "words": ["bujhe", "bujhina", "pheri", "bistarai"] },
+        { "id": "u1-l4-3", "type": "wordbank", "from": "fr", "ne": "फेरि भन्नुहोस्।", "rom": "pheri bhannuhos.", "fr": "Répétez, s'il vous plaît.", "distractors": ["बिस्तारै|bistārai", "बुझेँ|bujhẽ"] },
+        { "id": "u1-l4-4", "type": "cloze", "ne": "___ भन्नुहोस्।", "rom": "___ bhannuhos.", "fr": "Parlez lentement, s'il vous plaît.", "choices": ["बिस्तारै|bistārai", "फेरि|pheri", "ठीक|ṭhīk"], "answer": 0 },
+        { "id": "u1-l4-5", "type": "translate", "from": "ne", "ne": "बुझेँ।", "rom": "bujhẽ.", "fr": "J'ai compris.", "accept": ["je comprends", "compris", "j'ai bien compris"] },
+        { "id": "u1-l4-6", "type": "listen", "ne": "बिस्तारै भन्नुहोस्।", "rom": "bistārai bhannuhos.", "fr": "Parlez lentement, s'il vous plaît.", "distractors": ["फेरि|pheri"] },
+        { "id": "u1-l4-7", "type": "translate", "from": "fr", "ne": "बुझिनँ।", "rom": "bujhinã.", "fr": "Je n'ai pas compris.", "accept": ["bujhina", "bujhinan", "bujhenan"] },
+        { "id": "u1-l4-8", "type": "wordbank", "from": "ne", "ne": "बुझिनँ। फेरि भन्नुहोस्।", "rom": "bujhinã. pheri bhannuhos.", "fr": "Je n'ai pas compris. Répétez, s'il vous plaît.", "distractors": ["j'ai", "lentement"] }
+      ]
+    }
+  ],
+  "test": {
+    "size": 10,
+    "exercises": [
+      { "id": "u1-t1", "type": "translate", "from": "fr", "ne": "नमस्ते, तपाईंलाई कस्तो छ?", "rom": "namaste, tapāī̃lāī kasto cha?", "fr": "Bonjour, comment allez-vous ?", "accept": ["namaste tapailai kasto chha", "नमस्ते, तपाईं सन्चै हुनुहुन्छ?", "namaste tapai sanchai hunuhuncha"] },
+      { "id": "u1-t2", "type": "choose", "from": "ne", "ne": "हजुर, मलाई ठीक छ।", "rom": "hajur, malāī ṭhīk cha.", "fr": "Oui, je vais bien.", "choices": ["Oui, je vais bien.", "Non, ça ne va pas.", "Pardon, je n'ai pas compris."], "answer": 0 }
+    ]
+  }
+}

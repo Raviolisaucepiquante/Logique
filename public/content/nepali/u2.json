@@ -1,0 +1,116 @@
+{
+  "id": "u2",
+  "title": "Se présenter",
+  "summary": "Dire son nom, ce qu'on fait, d'où l'on vient, où l'on habite et quelles langues on parle.",
+  "section": "parcours",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Mon nom est…",
+      "words": ["naam", "mero", "tapaiko", "ke"],
+      "cours": [
+        {
+          "title": "Dire son nom",
+          "body": "**मेरो नाम … हो** (*mero nām … ho*) : « mon nom est … ».\n\nPour demander : **तपाईंको नाम के हो?** (*tapāī̃ko nām ke ho?*), « quel est votre nom ? ». Le mot interrogatif **के** (« quoi ») reste à la place de la réponse : pas d'inversion comme en français.",
+          "examples": [
+            { "ne": "तपाईंको नाम के हो?", "rom": "tapāī̃ko nām ke ho?", "fr": "Comment vous appelez-vous ?" },
+            { "ne": "मेरो नाम राम हो।", "rom": "mero nām rām ho.", "fr": "Je m'appelle Ram." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "id": "u2-l1-1", "type": "choose", "from": "ne", "ne": "मेरो नाम राम हो।", "rom": "mero nām rām ho.", "fr": "Je m'appelle Ram.", "choices": ["Je m'appelle Ram.", "Ram est mon ami.", "Où est Ram ?"], "answer": 0 },
+        { "id": "u2-l1-2", "type": "pairs", "words": ["naam", "mero", "tapaiko", "ke"] },
+        { "id": "u2-l1-3", "type": "wordbank", "from": "fr", "ne": "तपाईंको नाम के हो?", "rom": "tapāī̃ko nām ke ho?", "fr": "Quel est votre nom ?", "distractors": ["मेरो|mero", "को|ko"] },
+        { "id": "u2-l1-4", "type": "cloze", "ne": "___ नाम सीता हो।", "rom": "___ nām sītā ho.", "fr": "Je m'appelle Sita.", "choices": ["मेरो|mero", "तपाईंको|tapāī̃ko", "के|ke"], "answer": 0 },
+        { "id": "u2-l1-5", "type": "translate", "from": "ne", "ne": "तपाईंको नाम के हो?", "rom": "tapāī̃ko nām ke ho?", "fr": "Comment vous appelez-vous ?", "accept": ["quel est votre nom", "quel est ton nom", "comment tu t'appelles", "comment vous vous appelez"] },
+        { "id": "u2-l1-6", "type": "translate", "from": "fr", "ne": "मेरो नाम मारी हो।", "rom": "mero nām mārī ho.", "fr": "Je m'appelle Marie.", "accept": ["mero naam mari ho", "mero nam mari ho"] },
+        { "id": "u2-l1-7", "type": "listen", "ne": "मेरो नाम राम हो।", "rom": "mero nām rām ho.", "fr": "Je m'appelle Ram.", "distractors": ["के|ke", "तपाईंको|tapāī̃ko"] },
+        { "id": "u2-l1-8", "type": "choose", "from": "fr", "ne": "मेरो नाम", "rom": "mero nām", "fr": "mon nom", "choices": ["मेरो नाम|mero nām", "तपाईंको नाम|tapāī̃ko nām", "नाम के|nām ke"], "answer": 0 }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Je suis…",
+      "words": ["hu", "vidyarthi", "shikshak", "daktar", "sathi", "u", "uha"],
+      "cours": [
+        {
+          "title": "Être : हुँ, हो, हुनुहुन्छ",
+          "body": "Le verbe « être » qui **identifie** (X est Y) change selon la personne :\n- **म … हुँ** (*ma … hũ*) : je suis…\n- **ऊ … हो** (*ū … ho*) : il / elle est… (familier)\n- **तपाईं … हुनुहुन्छ** (*tapāī̃ … hunuhuncha*) : vous êtes… (poli)\n\nPas d'article en népali : « un étudiant » se dit simplement **विद्यार्थी**.",
+          "examples": [
+            { "ne": "म विद्यार्थी हुँ।", "rom": "ma vidyārthī hũ.", "fr": "Je suis étudiant(e)." },
+            { "ne": "ऊ मेरो साथी हो।", "rom": "ū mero sāthī ho.", "fr": "C'est mon ami(e)." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "id": "u2-l2-1", "type": "choose", "from": "ne", "ne": "म विद्यार्थी हुँ।", "rom": "ma vidyārthī hũ.", "fr": "Je suis étudiant.", "choices": ["Je suis étudiant.", "Je suis professeur.", "Tu es étudiant."], "answer": 0 },
+        { "id": "u2-l2-2", "type": "pairs", "words": ["vidyarthi", "shikshak", "daktar", "sathi"] },
+        { "id": "u2-l2-3", "type": "cloze", "ne": "म शिक्षक ___।", "rom": "ma śikṣak ___.", "fr": "Je suis professeur.", "choices": ["हुँ|hũ", "हो|ho", "हुनुहुन्छ|hunuhuncha"], "answer": 0, "explanation": "Avec म (je), la forme est हुँ." },
+        { "id": "u2-l2-4", "type": "wordbank", "from": "fr", "ne": "तपाईं डाक्टर हुनुहुन्छ?", "rom": "tapāī̃ ḍākṭar hunuhuncha?", "fr": "Êtes-vous médecin ?", "distractors": ["हुँ|hũ", "म|ma"] },
+        { "id": "u2-l2-5", "type": "translate", "from": "ne", "ne": "ऊ मेरो साथी हो।", "rom": "ū mero sāthī ho.", "fr": "C'est mon ami.", "accept": ["il est mon ami", "elle est mon amie", "c'est mon amie", "il est mon copain"] },
+        { "id": "u2-l2-6", "type": "translate", "from": "fr", "ne": "म विद्यार्थी हुँ।", "rom": "ma vidyārthī hũ.", "fr": "Je suis étudiant.", "accept": ["ma bidyarthi hu", "ma vidyarthi hun", "ma bidyarthi hun"] },
+        { "id": "u2-l2-7", "type": "cloze", "ne": "उहाँ शिक्षक ___।", "rom": "uhā̃ śikṣak ___.", "fr": "Il est professeur (poli).", "choices": ["हुनुहुन्छ|hunuhuncha", "हुँ|hũ", "छु|chu"], "answer": 0, "explanation": "उहाँ (il / elle, poli) se construit comme तपाईं : हुनुहुन्छ." },
+        { "id": "u2-l2-8", "type": "listen", "ne": "होइन, म शिक्षक हुँ।", "rom": "hoina, ma śikṣak hũ.", "fr": "Non, je suis professeur.", "distractors": ["डाक्टर|ḍākṭar", "हो|ho"] },
+        { "id": "u2-l2-9", "type": "wordbank", "from": "ne", "ne": "होइन, म शिक्षक हुँ।", "rom": "hoina, ma śikṣak hũ.", "fr": "Non, je suis professeur.", "distractors": ["médecin", "es"] }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "D'où viens-tu ?",
+      "words": ["kahabata", "kaha", "bata", "phrans", "nepal", "phranseli", "nepali", "desh"],
+      "cours": [
+        {
+          "title": "-बाट : la provenance",
+          "body": "La **postposition** -बाट (*-bāṭa*) veut dire « de, depuis ». Elle se place **après** le nom et s'y accroche : फ्रान्सबाट (*phrānsbāṭa*), « de France ».\n\n**तपाईं कहाँबाट हुनुहुन्छ?** : « d'où venez-vous ? » → **म फ्रान्सबाट हुँ** : « je viens de France ».\n\nNationalités : फ्रान्सेली (français), नेपाली (népalais, et aussi la langue népalaise).",
+          "examples": [
+            { "ne": "तपाईं कहाँबाट हुनुहुन्छ?", "rom": "tapāī̃ kahā̃bāṭa hunuhuncha?", "fr": "D'où venez-vous ?" },
+            { "ne": "म फ्रान्सबाट हुँ।", "rom": "ma phrānsbāṭa hũ.", "fr": "Je viens de France." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "id": "u2-l3-1", "type": "choose", "from": "ne", "ne": "तपाईं कहाँबाट हुनुहुन्छ?", "rom": "tapāī̃ kahā̃bāṭa hunuhuncha?", "fr": "D'où venez-vous ?", "choices": ["D'où venez-vous ?", "Où habitez-vous ?", "Comment allez-vous ?"], "answer": 0 },
+        { "id": "u2-l3-2", "type": "pairs", "words": ["phrans", "nepal", "phranseli", "nepali", "desh"] },
+        { "id": "u2-l3-3", "type": "cloze", "ne": "म फ्रान्स___ हुँ।", "rom": "ma phrāns___ hũ.", "fr": "Je viens de France.", "choices": ["बाट|bāṭa", "मा|mā", "को|ko"], "answer": 0 },
+        { "id": "u2-l3-4", "type": "translate", "from": "ne", "ne": "म फ्रान्सेली हुँ।", "rom": "ma phrānselī hũ.", "fr": "Je suis français.", "accept": ["je suis française"] },
+        { "id": "u2-l3-5", "type": "wordbank", "from": "fr", "ne": "उहाँ नेपाली हुनुहुन्छ।", "rom": "uhā̃ nepālī hunuhuncha.", "fr": "Il est népalais.", "distractors": ["फ्रान्सेली|phrānselī", "हुँ|hũ"] },
+        { "id": "u2-l3-6", "type": "translate", "from": "fr", "ne": "म फ्रान्सबाट हुँ।", "rom": "ma phrānsbāṭa hũ.", "fr": "Je viens de France.", "accept": ["ma phransbata hu", "ma phransbaata hun", "ma fransbata hu"] },
+        { "id": "u2-l3-7", "type": "listen", "ne": "तपाईं कहाँबाट हुनुहुन्छ?", "rom": "tapāī̃ kahā̃bāṭa hunuhuncha?", "fr": "D'où venez-vous ?", "distractors": ["म|ma"] },
+        { "id": "u2-l3-8", "type": "choose", "from": "fr", "ne": "कहाँबाट", "rom": "kahā̃bāṭa", "fr": "d'où", "choices": ["कहाँबाट|kahā̃bāṭa", "कहाँ|kahā̃", "कस्तो|kasto", "को|ko"], "answer": 0 }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "J'habite… je parle…",
+      "words": ["baschu", "kathmandu", "maa", "bolchu", "aliali", "pani", "ra"],
+      "cours": [
+        {
+          "title": "-मा : le lieu",
+          "body": "La postposition **-मा** (*-mā*) veut dire « à, dans » : काठमाडौंमा (*kāṭhmāḍaũmā*), « à Katmandou ».\n\nDeux verbes au présent, avec म (je) : **बस्छु** (*baschu*) « j'habite » et **बोल्छु** (*bolchu*) « je parle ». La terminaison **-छु** marque « je » au présent.\n\n**र** (*ra*) : « et » ; **पनि** (*pani*) : « aussi », placé après le mot qu'il concerne.",
+          "examples": [
+            { "ne": "म काठमाडौंमा बस्छु।", "rom": "ma kāṭhmāḍaũmā baschu.", "fr": "J'habite à Katmandou." },
+            { "ne": "म अलिअलि नेपाली बोल्छु।", "rom": "ma aliali nepālī bolchu.", "fr": "Je parle un peu népali." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "id": "u2-l4-1", "type": "choose", "from": "ne", "ne": "म काठमाडौंमा बस्छु।", "rom": "ma kāṭhmāḍaũmā baschu.", "fr": "J'habite à Katmandou.", "choices": ["J'habite à Katmandou.", "Je viens de Katmandou.", "Je parle népali."], "answer": 0 },
+        { "id": "u2-l4-2", "type": "pairs", "words": ["baschu", "bolchu", "aliali", "pani", "ra"] },
+        { "id": "u2-l4-3", "type": "wordbank", "from": "fr", "ne": "म अलिअलि नेपाली बोल्छु।", "rom": "ma aliali nepālī bolchu.", "fr": "Je parle un peu népali.", "distractors": ["बस्छु|baschu", "पनि|pani"] },
+        { "id": "u2-l4-4", "type": "cloze", "ne": "म काठमाडौं___ बस्छु।", "rom": "ma kāṭhmāḍaũ___ baschu.", "fr": "J'habite à Katmandou.", "choices": ["मा|mā", "बाट|bāṭa", "को|ko"], "answer": 0 },
+        { "id": "u2-l4-5", "type": "translate", "from": "ne", "ne": "म फ्रान्सेली र नेपाली बोल्छु।", "rom": "ma phrānselī ra nepālī bolchu.", "fr": "Je parle français et népali.", "accept": ["je parle le français et le népali", "je parle français et népalais"] },
+        { "id": "u2-l4-6", "type": "translate", "from": "fr", "ne": "म पनि विद्यार्थी हुँ।", "rom": "ma pani vidyārthī hũ.", "fr": "Moi aussi, je suis étudiant.", "accept": ["ma pani bidyarthi hu", "ma pani vidyarthi hun"] },
+        { "id": "u2-l4-7", "type": "listen", "ne": "म काठमाडौंमा बस्छु।", "rom": "ma kāṭhmāḍaũmā baschu.", "fr": "J'habite à Katmandou.", "distractors": ["बोल्छु|bolchu"] },
+        { "id": "u2-l4-8", "type": "wordbank", "from": "ne", "ne": "म पनि नेपाली बोल्छु।", "rom": "ma pani nepālī bolchu.", "fr": "Moi aussi, je parle népali.", "distractors": ["habite", "un"] }
+      ]
+    }
+  ],
+  "test": {
+    "size": 10,
+    "exercises": [
+      { "id": "u2-t1", "type": "translate", "from": "fr", "ne": "मेरो नाम मारी हो। म फ्रान्सबाट हुँ।", "rom": "mero nām mārī ho. ma phrānsbāṭa hũ.", "fr": "Je m'appelle Marie. Je viens de France.", "accept": ["mero naam mari ho ma phransbata hu", "mero nam mari ho ma fransbata hun"] },
+      { "id": "u2-t2", "type": "choose", "from": "ne", "ne": "उहाँ काठमाडौंमा बस्नुहुन्छ।", "rom": "uhā̃ kāṭhmāḍaũmā basnuhuncha.", "fr": "Il habite à Katmandou.", "choices": ["Il habite à Katmandou.", "Il vient de Katmandou.", "Il parle népali à Katmandou."], "answer": 0, "explanation": "बस्नुहुन्छ est la forme polie de « habiter » (avec उहाँ)." }
+    ]
+  }
+}

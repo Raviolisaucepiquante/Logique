@@ -1,11 +1,13 @@
 // Lecteur de leçon : fiches de cours, puis une question par écran avec « Vérifier »,
 // bandeau vert ou rouge, barre de progression, cœurs, reprises en fin de leçon, écran final.
-import { recordAnswer, save } from '../core/progress';
+import { recordAnswer, save, saveSettings, state } from '../core/progress';
+import { openReport } from './report';
 import { Session, type SessionItem } from '../core/session';
-import type { CourseCard } from '../core/types';
+import { LANGUAGE_TYPES, type CourseCard } from '../core/types';
 import { clear, formula, h, icon, markup } from './dom';
 import { renderExercise, type ExerciseView } from './exercises';
 import { staticProof } from './proofview';
+import { neText } from './devanagari';
 
 export const HEARTS = 5;
 
@@ -38,7 +40,16 @@ export function courseCard(card: CourseCard): HTMLElement {
         e.text ? h('p', { class: 'ex-text' }, e.text) : null,
         e.formula ? h('p', { class: 'ex-formula' }, formula(e.formula)) : null,
         e.proof ? staticProof(e.proof.premises, e.proof.lines) : null,
+        e.ne ? h('p', { class: 'ex-ne' }, neText(e.ne, e.rom ?? '', { audio: e.audio })) : null,
+        e.fr ? h('p', { class: 'ex-fr' }, e.fr) : null,
         e.note ? h('p', { class: 'ex-note' }, e.note) : null,
+      )))
+      : null,
+    card.table?.length
+      ? h('div', { class: 'char-table', lang: 'ne' }, ...card.table.map((t) => h('div', { class: 'char-cell' },
+        h('span', { class: 'char-ne' }, t.ne),
+        h('span', { class: 'char-rom' }, t.rom),
+        t.fr ? h('span', { class: 'char-fr' }, t.fr) : null,
       )))
       : null,
   );
@@ -55,9 +66,27 @@ export function playSession(root: HTMLElement, cfg: PlayerConfig): () => void {
   const stage = h('main', { class: 'stage' });
   const footer = h('footer', { class: 'player-footer' });
   const exitBtn = h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Quitter', onclick: () => exit() }, icon('close'));
+  // Bouton « afficher / masquer la romanisation », visible pendant les exercices de langue.
+  const romBtn = h('button', {
+    type: 'button', class: 'icon-btn rom-toggle', title: 'Afficher ou masquer la romanisation',
+    'aria-pressed': String(state.settings.showRom),
+    onclick: () => {
+      state.settings.showRom = !state.settings.showRom;
+      saveSettings();
+      document.body.classList.toggle('hide-rom', !state.settings.showRom);
+      romBtn.setAttribute('aria-pressed', String(state.settings.showRom));
+    },
+  }, 'abc');
+  romBtn.hidden = true;
+  // Signaler une erreur dans l'exercice affiché.
+  const reportBtn = h('button', {
+    type: 'button', class: 'icon-btn report-btn', title: 'Signaler une erreur', 'aria-label': 'Signaler une erreur dans cet exercice',
+    onclick: () => { const it = session.current; if (it) openReport(it.key, it.exercise); },
+  }, icon('flag'));
+  reportBtn.hidden = true;
 
   const player = h('div', { class: 'player' },
-    h('header', { class: 'player-top' }, exitBtn, h('div', { class: 'progress', role: 'progressbar' }, bar), heartsEl),
+    h('header', { class: 'player-top' }, exitBtn, h('div', { class: 'progress', role: 'progressbar' }, bar), romBtn, reportBtn, heartsEl),
     stage,
     footer,
   );
@@ -66,6 +95,8 @@ export function playSession(root: HTMLElement, cfg: PlayerConfig): () => void {
 
   let onEnter: (() => void) | null = null;
   const keyHandler = (e: KeyboardEvent) => {
+    // Dans la fenêtre de signalement, Entrée et Échap ne pilotent pas la leçon.
+    if ((e.target as HTMLElement | null)?.closest?.('.modal') || document.querySelector('.modal')) return;
     if (e.key === 'Enter' && onEnter) { e.preventDefault(); onEnter(); }
     if (e.key === 'Escape') exit();
   };
@@ -124,6 +155,8 @@ export function playSession(root: HTMLElement, cfg: PlayerConfig): () => void {
   // --- Questions ---------------------------------------------------------------
   let view: ExerciseView;
   function showQuestion() {
+    romBtn.hidden = !LANGUAGE_TYPES.has(session.current!.exercise.type);
+    reportBtn.hidden = false;
     setProgress();
     renderHearts();
     const item = session.current!;
@@ -132,6 +165,7 @@ export function playSession(root: HTMLElement, cfg: PlayerConfig): () => void {
     let created: ExerciseView | null = null;
     view = renderExercise(item.exercise, {
       symbols: cfg.symbolsFor(item.key),
+      key: item.key,
       onChange: () => { if (created) checkBtn.disabled = !created.ready(); },
     });
     created = view;

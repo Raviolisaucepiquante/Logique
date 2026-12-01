@@ -3,6 +3,7 @@
 import type { Exercise, ExerciseType } from '../../core/types';
 import { formulaView } from './formula';
 import { kripkeBuildView, kripkeTruthView } from './kripke';
+import { chooseView, clozeView, glyphView, listenView, pairsView, translateView, vocabView, wordbankView } from './lang';
 import { mcqView } from './mcq';
 import { buildModelView, modelTruthView } from './models';
 import { proofView } from './proof';
@@ -21,6 +22,14 @@ const registry: Record<ExerciseType, ExerciseFactory<never>> = {
   buildmodel: buildModelView,
   kripketruth: kripkeTruthView,
   kripkebuild: kripkeBuildView,
+  translate: translateView,
+  wordbank: wordbankView,
+  pairs: pairsView,
+  choose: chooseView,
+  cloze: clozeView,
+  listen: listenView,
+  glyph: glyphView,
+  vocab: vocabView,
 };
 
 export function renderExercise(ex: Exercise, ctx: ExerciseContext): ExerciseView {

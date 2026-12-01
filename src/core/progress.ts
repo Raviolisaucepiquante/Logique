@@ -1,6 +1,6 @@
 // Progression de l'élève, enregistrée dans le navigateur (localStorage), toujours en premier :
 // l'application marche hors ligne et sans compte. La synchronisation en ligne (sync.ts) vient en plus.
-import { chapterKey, lessonKey, type Catalog } from './content';
+import { chapterKey, chaptersIn, lessonKey, sectionOf, wordKey, type Catalog } from './content';
 import { today } from './dates';
 import {
   emptyProgress, mergeProgress, normalizeProgress, streakFromDays, totalXp,
@@ -15,7 +15,7 @@ const STORAGE_KEY = 'logiquepe:progress';
 const DEVICE_KEY = 'logiquepe:device';
 export const DEFAULT_THRESHOLD = 0.85;
 
-const DEFAULT_SETTINGS: Settings = { hearts: true, unlockAll: false };
+const DEFAULT_SETTINGS: Settings = { hearts: true, unlockAll: false, showRom: true, audio: 'auto' };
 
 /** Identifiant de cet appareil (pour compter ses XP séparément de ceux des autres appareils). */
 export const deviceId: string = (() => {
@@ -133,21 +133,31 @@ export function isChapterMastered(m: Module, c: Chapter): boolean {
   return !!state.chapters[chapterKey(m.id, c.id)]?.mastered;
 }
 
+/** Section « libre » (fiches de référence) : tout y est accessible d'emblée. */
+function isFree(m: Module, c: Chapter): boolean {
+  return !!sectionOf(m, c).free;
+}
+
+/** Un chapitre s'ouvre quand le chapitre précédent DE LA MÊME SECTION est maîtrisé. */
 export function isChapterUnlocked(m: Module, index: number): boolean {
-  if (state.settings.unlockAll || index === 0) return true;
-  return isChapterMastered(m, m.chapters[index - 1]);
+  const c = m.chapters[index];
+  if (state.settings.unlockAll || isFree(m, c)) return true;
+  const inSection = chaptersIn(m, sectionOf(m, c).id);
+  const pos = inSection.findIndex((x) => x.ci === index);
+  if (pos <= 0) return true;
+  return isChapterMastered(m, inSection[pos - 1].c);
 }
 
 export function isLessonUnlocked(m: Module, chapterIndex: number, lessonIndex: number): boolean {
   if (!isChapterUnlocked(m, chapterIndex)) return false;
-  if (state.settings.unlockAll || lessonIndex === 0) return true;
+  if (state.settings.unlockAll || lessonIndex === 0 || isFree(m, m.chapters[chapterIndex])) return true;
   const c = m.chapters[chapterIndex];
   return isLessonCompleted(m, c, c.lessons[lessonIndex - 1].id);
 }
 
 export function isTestUnlocked(m: Module, chapterIndex: number): boolean {
   if (!isChapterUnlocked(m, chapterIndex)) return false;
-  if (state.settings.unlockAll) return true;
+  if (state.settings.unlockAll || isFree(m, m.chapters[chapterIndex])) return true;
   const c = m.chapters[chapterIndex];
   return c.lessons.every((l) => isLessonCompleted(m, c, l.id));
 }
@@ -181,6 +191,19 @@ export function completeLesson(key: string, accuracy: number, xp: number): void 
   save();
 }
 
+/**
+ * Ajoute des mots aux cartes de vocabulaire (à revoir dès le lendemain), sans toucher à ceux
+ * déjà en cours de révision. Appelé quand une leçon qui les introduit est terminée.
+ */
+export function learnWords(moduleId: string, wordIds: string[], day = today()): number {
+  let added = 0;
+  for (const id of wordIds) {
+    const key = wordKey(moduleId, id);
+    if (!state.srs[key]) { state.srs[key] = learn(day); added++; }
+  }
+  return added;
+}
+
 export function completeTest(key: string, score: number, threshold: number, xp: number): boolean {
   const prev = state.chapters[key];
   const passed = score >= threshold;
@@ -199,16 +222,17 @@ export function completeReview(xp: number): void {
 
 // --- Révision -----------------------------------------------------------------
 
-export function dueKeys(catalog: Catalog, day = today()): string[] {
+/** Exercices à revoir aujourd'hui (toutes matières, ou une seule). */
+export function dueKeys(catalog: Catalog, day = today(), moduleId?: string): string[] {
   return Object.entries(state.srs)
-    .filter(([k, item]) => catalog.exercises.has(k) && isDue(item, day))
+    .filter(([k, item]) => catalog.exercises.has(k) && isDue(item, day) && (!moduleId || k.startsWith(`${moduleId}/`)))
     .sort((a, b) => a[1].due.localeCompare(b[1].due))
     .map(([k]) => k);
 }
 
-export function unresolvedErrorKeys(catalog: Catalog): string[] {
+export function unresolvedErrorKeys(catalog: Catalog, moduleId?: string): string[] {
   return Object.entries(state.errors)
-    .filter(([k, e]) => catalog.exercises.has(k) && !e.resolved)
+    .filter(([k, e]) => catalog.exercises.has(k) && !e.resolved && (!moduleId || k.startsWith(`${moduleId}/`)))
     .sort((a, b) => b[1].last.localeCompare(a[1].last))
     .map(([k]) => k);
 }

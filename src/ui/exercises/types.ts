@@ -15,6 +15,8 @@ export interface ExerciseContext {
   /** Prévenir le lecteur que l'état « prêt à vérifier » a pu changer. */
   onChange: () => void;
   symbols: string[];
+  /** Clé de l'exercice (« matière/identifiant ») : donne accès au lexique de la matière. */
+  key: string;
 }
 
 export interface ExerciseView {

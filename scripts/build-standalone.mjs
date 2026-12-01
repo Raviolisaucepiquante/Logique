@@ -12,10 +12,12 @@ const contentDir = join(root, 'public', 'content');
 // Contenu : index + tous les chapitres déclarés.
 const index = JSON.parse(readFileSync(join(contentDir, 'index.json'), 'utf8'));
 const chapters = {};
+const lexicons = {};
 for (const mod of index.modules) {
   for (const file of mod.chapters) {
     chapters[`${mod.id}/${file}`] = JSON.parse(readFileSync(join(contentDir, mod.id, `${file}.json`), 'utf8'));
   }
+  if (mod.lexicon) lexicons[mod.id] = JSON.parse(readFileSync(join(contentDir, mod.id, `${mod.lexicon}.json`), 'utf8'));
 }
 
 // Empêche une chaîne « </script> » de fermer la balise.
@@ -35,7 +37,7 @@ for (const css of assets.filter((f) => f.endsWith('.css'))) {
   html = html.replace(new RegExp(`<link[^>]+href="[^"]*${css}"[^>]*>`), () => `<style>${code}</style>`);
 }
 
-const data = `<script>window.__LOGIQUE_CONTENT__ = ${safe(JSON.stringify({ index, chapters }))};</script>`;
+const data = `<script>window.__LOGIQUE_CONTENT__ = ${safe(JSON.stringify({ index, chapters, lexicons }))};</script>`;
 // Seul le script d'entrée (référencé par index.html) est intégré. Les morceaux chargés à la demande
 // (client Supabase) ne servent pas dans le fichier unique : la synchronisation y est désactivée.
 const entries = assets.filter((f) => f.endsWith('.js') && html.includes(f));

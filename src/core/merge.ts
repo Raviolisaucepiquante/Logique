@@ -19,6 +19,10 @@ export interface ErrorEntry {
 export interface Settings {
   hearts: boolean;
   unlockAll: boolean;
+  /** Afficher la romanisation sous le devanagari. */
+  showRom: boolean;
+  /** Exercices d'écoute : « auto » (si une voix népalaise existe) ou « off ». */
+  audio: 'auto' | 'off';
 }
 
 /** Partie de la progression synchronisée entre appareils (les réglages restent propres à chaque appareil). */

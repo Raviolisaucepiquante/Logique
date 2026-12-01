@@ -1,0 +1,379 @@
+{
+  "id": "car5",
+  "title": "Conjointes et chiffres",
+  "summary": "Les consonnes qui se collent, et les chiffres népalais.",
+  "section": "caracteres",
+  "lessons": [
+    {
+      "id": "j1",
+      "title": "Consonnes conjointes",
+      "cours": [
+        {
+          "title": "Deux consonnes sans voyelle",
+          "body": "Quand deux consonnes se suivent sans voyelle, elles se **soudent** : la première perd sa barre verticale. स् + त = `स्त` (dans नमस्ते).\n\nCas particuliers :\n- र avant une consonne devient un petit crochet au-dessus (`र्म`, dans धर्म) ;\n- र après une consonne devient un petit trait oblique (`प्र`).",
+          "table": [
+            {
+              "ne": "स्त",
+              "rom": "sta"
+            },
+            {
+              "ne": "न्त",
+              "rom": "nta"
+            },
+            {
+              "ne": "क्त",
+              "rom": "kta"
+            },
+            {
+              "ne": "द्ध",
+              "rom": "ddha"
+            },
+            {
+              "ne": "प्र",
+              "rom": "pra"
+            },
+            {
+              "ne": "श्र",
+              "rom": "śra"
+            },
+            {
+              "ne": "त्त",
+              "rom": "tta"
+            },
+            {
+              "ne": "र्म",
+              "rom": "rma"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-j1-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "स्त",
+          "rom": "sta",
+          "choices": [
+            "pra",
+            "śra",
+            "sta",
+            "nta"
+          ]
+        },
+        {
+          "id": "car-j1-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "द्ध",
+          "rom": "ddha",
+          "choices": [
+            "ddha",
+            "kta",
+            "śra",
+            "rma"
+          ]
+        },
+        {
+          "id": "car-j1-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "प्र",
+          "rom": "pra",
+          "choices": [
+            "pra",
+            "tta",
+            "nta",
+            "śra"
+          ]
+        },
+        {
+          "id": "car-j1-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "श्र",
+          "rom": "śra",
+          "accept": [
+            "shra",
+            "sra"
+          ],
+          "choices": [
+            "ddha",
+            "rma",
+            "śra",
+            "nta"
+          ]
+        },
+        {
+          "id": "car-j1-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "त्त",
+          "rom": "tta",
+          "choices": [
+            "tta",
+            "pra",
+            "nta",
+            "rma"
+          ]
+        },
+        {
+          "id": "car-j1-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "प्र",
+          "rom": "pra",
+          "choices": [
+            "क्त",
+            "त्त",
+            "र्म",
+            "प्र"
+          ]
+        },
+        {
+          "id": "car-j1-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "द्ध",
+          "rom": "ddha",
+          "choices": [
+            "क्त",
+            "श्र",
+            "न्त",
+            "द्ध"
+          ]
+        },
+        {
+          "id": "car-j1-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "क्त",
+          "rom": "kta",
+          "choices": [
+            "द्ध",
+            "न्त",
+            "क्त",
+            "र्म"
+          ]
+        },
+        {
+          "id": "car-j1-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "श्र",
+          "rom": "śra",
+          "accept": [
+            "shra",
+            "sra"
+          ],
+          "choices": [
+            "श्र",
+            "स्त",
+            "र्म",
+            "द्ध"
+          ]
+        },
+        {
+          "id": "car-j1-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "न्त",
+          "rom": "nta",
+          "choices": [
+            "त्त",
+            "द्ध",
+            "प्र",
+            "न्त"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "title": "Chiffres",
+      "cours": [
+        {
+          "title": "Les chiffres népalais",
+          "body": "Ils s'écrivent dans le même ordre que nos chiffres : `२०८३` = 2083. On les voit sur les prix, les bus et les dates du calendrier népalais.",
+          "table": [
+            {
+              "ne": "०",
+              "rom": "0"
+            },
+            {
+              "ne": "१",
+              "rom": "1"
+            },
+            {
+              "ne": "२",
+              "rom": "2"
+            },
+            {
+              "ne": "३",
+              "rom": "3"
+            },
+            {
+              "ne": "४",
+              "rom": "4"
+            },
+            {
+              "ne": "५",
+              "rom": "5"
+            },
+            {
+              "ne": "६",
+              "rom": "6"
+            },
+            {
+              "ne": "७",
+              "rom": "7"
+            },
+            {
+              "ne": "८",
+              "rom": "8"
+            },
+            {
+              "ne": "९",
+              "rom": "9"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-n1-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "२",
+          "rom": "2",
+          "choices": [
+            "5",
+            "8",
+            "2",
+            "4"
+          ]
+        },
+        {
+          "id": "car-n1-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "१",
+          "rom": "1",
+          "choices": [
+            "7",
+            "8",
+            "1",
+            "5"
+          ]
+        },
+        {
+          "id": "car-n1-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "०",
+          "rom": "0",
+          "choices": [
+            "6",
+            "7",
+            "0",
+            "4"
+          ]
+        },
+        {
+          "id": "car-n1-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "९",
+          "rom": "9",
+          "choices": [
+            "8",
+            "2",
+            "6",
+            "9"
+          ]
+        },
+        {
+          "id": "car-n1-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "७",
+          "rom": "7",
+          "choices": [
+            "0",
+            "2",
+            "7",
+            "9"
+          ]
+        },
+        {
+          "id": "car-n1-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "७",
+          "rom": "7",
+          "choices": [
+            "०",
+            "७",
+            "२",
+            "३"
+          ]
+        },
+        {
+          "id": "car-n1-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "३",
+          "rom": "3",
+          "choices": [
+            "३",
+            "९",
+            "०",
+            "१"
+          ]
+        },
+        {
+          "id": "car-n1-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "८",
+          "rom": "8",
+          "choices": [
+            "७",
+            "८",
+            "१",
+            "२"
+          ]
+        },
+        {
+          "id": "car-n1-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "४",
+          "rom": "4",
+          "choices": [
+            "९",
+            "४",
+            "६",
+            "५"
+          ]
+        },
+        {
+          "id": "car-n1-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "६",
+          "rom": "6",
+          "choices": [
+            "८",
+            "५",
+            "६",
+            "१"
+          ]
+        }
+      ]
+    }
+  ],
+  "test": {
+    "size": 10
+  }
+}

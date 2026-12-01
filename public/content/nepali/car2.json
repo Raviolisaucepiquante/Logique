@@ -1,0 +1,561 @@
+{
+  "id": "car2",
+  "title": "Consonnes (1)",
+  "summary": "Gutturales, palatales et rétroflexes.",
+  "section": "caracteres",
+  "lessons": [
+    {
+      "id": "c1",
+      "title": "क ख ग घ ङ",
+      "cours": [
+        {
+          "title": "Chaque consonne porte un « a »",
+          "body": "Une consonne seule se lit avec un **a bref inhérent** : `क` = ka.\n\nLes consonnes sont rangées par **point d'articulation**. Dans chaque rangée : sourde, sourde **aspirée** (avec un souffle, noté h), sonore, sonore aspirée, nasale.\n\nCette rangée-ci se prononce au fond de la gorge.",
+          "table": [
+            {
+              "ne": "क",
+              "rom": "ka"
+            },
+            {
+              "ne": "ख",
+              "rom": "kha"
+            },
+            {
+              "ne": "ग",
+              "rom": "ga"
+            },
+            {
+              "ne": "घ",
+              "rom": "gha"
+            },
+            {
+              "ne": "ङ",
+              "rom": "ṅa"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-c1-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ङ",
+          "rom": "ṅa",
+          "accept": [
+            "nga",
+            "na"
+          ],
+          "choices": [
+            "kha",
+            "ṅa",
+            "ga",
+            "ka"
+          ]
+        },
+        {
+          "id": "car-c1-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "घ",
+          "rom": "gha",
+          "choices": [
+            "ga",
+            "kha",
+            "gha",
+            "ka"
+          ]
+        },
+        {
+          "id": "car-c1-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ख",
+          "rom": "kha",
+          "choices": [
+            "ka",
+            "kha",
+            "ṅa",
+            "ga"
+          ]
+        },
+        {
+          "id": "car-c1-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ग",
+          "rom": "ga",
+          "choices": [
+            "ka",
+            "kha",
+            "ṅa",
+            "ga"
+          ]
+        },
+        {
+          "id": "car-c1-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "क",
+          "rom": "ka",
+          "choices": [
+            "kha",
+            "ṅa",
+            "gha",
+            "ka"
+          ]
+        },
+        {
+          "id": "car-c1-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "क",
+          "rom": "ka",
+          "choices": [
+            "ग",
+            "घ",
+            "क",
+            "ख"
+          ]
+        },
+        {
+          "id": "car-c1-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "घ",
+          "rom": "gha",
+          "choices": [
+            "ङ",
+            "क",
+            "घ",
+            "ख"
+          ]
+        },
+        {
+          "id": "car-c1-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ङ",
+          "rom": "ṅa",
+          "accept": [
+            "nga",
+            "na"
+          ],
+          "choices": [
+            "ग",
+            "ख",
+            "घ",
+            "ङ"
+          ]
+        },
+        {
+          "id": "car-c1-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ग",
+          "rom": "ga",
+          "choices": [
+            "क",
+            "ङ",
+            "घ",
+            "ग"
+          ]
+        },
+        {
+          "id": "car-c1-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ख",
+          "rom": "kha",
+          "choices": [
+            "ग",
+            "ख",
+            "घ",
+            "क"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "च छ ज झ ञ",
+      "cours": [
+        {
+          "title": "Les palatales",
+          "body": "Langue contre le palais. `च` (ca) se prononce entre « ts » et « tch » ; `छ` (cha) est sa version aspirée.\n\nRomanisation : beaucoup de Népalais écrivent « ch » pour `च` et « chh » pour `छ` ; l'application accepte les deux.",
+          "table": [
+            {
+              "ne": "च",
+              "rom": "ca"
+            },
+            {
+              "ne": "छ",
+              "rom": "cha"
+            },
+            {
+              "ne": "ज",
+              "rom": "ja"
+            },
+            {
+              "ne": "झ",
+              "rom": "jha"
+            },
+            {
+              "ne": "ञ",
+              "rom": "ña"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-c2-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ञ",
+          "rom": "ña",
+          "accept": [
+            "nya",
+            "na"
+          ],
+          "choices": [
+            "ca",
+            "cha",
+            "ña",
+            "jha"
+          ]
+        },
+        {
+          "id": "car-c2-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "झ",
+          "rom": "jha",
+          "choices": [
+            "ña",
+            "kha",
+            "jha",
+            "gha"
+          ]
+        },
+        {
+          "id": "car-c2-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "च",
+          "rom": "ca",
+          "accept": [
+            "cha"
+          ],
+          "choices": [
+            "ca",
+            "ka",
+            "ga",
+            "ña"
+          ]
+        },
+        {
+          "id": "car-c2-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ज",
+          "rom": "ja",
+          "choices": [
+            "cha",
+            "ja",
+            "ka",
+            "gha"
+          ]
+        },
+        {
+          "id": "car-c2-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "छ",
+          "rom": "cha",
+          "accept": [
+            "chha"
+          ],
+          "choices": [
+            "ña",
+            "kha",
+            "cha",
+            "ja"
+          ]
+        },
+        {
+          "id": "car-c2-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ञ",
+          "rom": "ña",
+          "accept": [
+            "nya",
+            "na"
+          ],
+          "choices": [
+            "क",
+            "च",
+            "ञ",
+            "ख"
+          ]
+        },
+        {
+          "id": "car-c2-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ज",
+          "rom": "ja",
+          "choices": [
+            "क",
+            "ङ",
+            "ज",
+            "च"
+          ]
+        },
+        {
+          "id": "car-c2-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "छ",
+          "rom": "cha",
+          "accept": [
+            "chha"
+          ],
+          "choices": [
+            "छ",
+            "ख",
+            "ज",
+            "ङ"
+          ]
+        },
+        {
+          "id": "car-c2-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "झ",
+          "rom": "jha",
+          "choices": [
+            "च",
+            "झ",
+            "ज",
+            "छ"
+          ]
+        },
+        {
+          "id": "car-c2-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "च",
+          "rom": "ca",
+          "accept": [
+            "cha"
+          ],
+          "choices": [
+            "ङ",
+            "छ",
+            "ग",
+            "च"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "ट ठ ड ढ ण",
+      "cours": [
+        {
+          "title": "Les rétroflexes",
+          "body": "La **pointe de la langue se recourbe** vers le palais. On les note avec un point dessous : ṭ, ḍ, ṇ.\n\nÀ l'oreille d'un francophone, `ट` sonne comme un « t » un peu sourd. Ne pas confondre avec les dentales de l'étape suivante (त, द).",
+          "table": [
+            {
+              "ne": "ट",
+              "rom": "ṭa"
+            },
+            {
+              "ne": "ठ",
+              "rom": "ṭha"
+            },
+            {
+              "ne": "ड",
+              "rom": "ḍa"
+            },
+            {
+              "ne": "ढ",
+              "rom": "ḍha"
+            },
+            {
+              "ne": "ण",
+              "rom": "ṇa"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-c3-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ण",
+          "rom": "ṇa",
+          "accept": [
+            "na"
+          ],
+          "choices": [
+            "tha",
+            "na",
+            "ṇa",
+            "dha"
+          ]
+        },
+        {
+          "id": "car-c3-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ठ",
+          "rom": "ṭha",
+          "accept": [
+            "tha"
+          ],
+          "choices": [
+            "ṭha",
+            "ta",
+            "tha",
+            "ḍha"
+          ]
+        },
+        {
+          "id": "car-c3-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ड",
+          "rom": "ḍa",
+          "accept": [
+            "da"
+          ],
+          "choices": [
+            "ṭha",
+            "na",
+            "ḍa",
+            "ta"
+          ]
+        },
+        {
+          "id": "car-c3-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ट",
+          "rom": "ṭa",
+          "accept": [
+            "ta"
+          ],
+          "choices": [
+            "ṇa",
+            "tha",
+            "ḍha",
+            "ṭa"
+          ]
+        },
+        {
+          "id": "car-c3-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ढ",
+          "rom": "ḍha",
+          "accept": [
+            "dha"
+          ],
+          "choices": [
+            "ṭha",
+            "na",
+            "da",
+            "ḍha"
+          ]
+        },
+        {
+          "id": "car-c3-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ड",
+          "rom": "ḍa",
+          "accept": [
+            "da"
+          ],
+          "choices": [
+            "ध",
+            "ट",
+            "ण",
+            "ड"
+          ]
+        },
+        {
+          "id": "car-c3-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ढ",
+          "rom": "ḍha",
+          "accept": [
+            "dha"
+          ],
+          "choices": [
+            "द",
+            "ठ",
+            "ड",
+            "ढ"
+          ]
+        },
+        {
+          "id": "car-c3-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ट",
+          "rom": "ṭa",
+          "accept": [
+            "ta"
+          ],
+          "choices": [
+            "ट",
+            "द",
+            "ण",
+            "ठ"
+          ]
+        },
+        {
+          "id": "car-c3-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ठ",
+          "rom": "ṭha",
+          "accept": [
+            "tha"
+          ],
+          "choices": [
+            "ण",
+            "ध",
+            "ठ",
+            "थ"
+          ]
+        },
+        {
+          "id": "car-c3-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ण",
+          "rom": "ṇa",
+          "accept": [
+            "na"
+          ],
+          "choices": [
+            "ड",
+            "ट",
+            "न",
+            "ण"
+          ]
+        }
+      ]
+    }
+  ],
+  "test": {
+    "size": 10
+  }
+}

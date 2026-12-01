@@ -1,0 +1,564 @@
+{
+  "id": "car4",
+  "title": "Signes vocaliques",
+  "summary": "Les matras : comment une voyelle s'accroche à une consonne.",
+  "section": "caracteres",
+  "lessons": [
+    {
+      "id": "m1",
+      "title": "ा ि ी ु ू",
+      "cours": [
+        {
+          "title": "Les matras",
+          "body": "Après une consonne, une voyelle ne s'écrit pas avec sa forme indépendante mais avec un **signe (matra)** accroché à la consonne : क + ा = `का` (kā).\n\nAttention : le signe `ि` (i bref) s'écrit **avant** la consonne, mais se prononce **après** : `कि` = ki.",
+          "table": [
+            {
+              "ne": "का",
+              "rom": "kā"
+            },
+            {
+              "ne": "कि",
+              "rom": "ki"
+            },
+            {
+              "ne": "की",
+              "rom": "kī"
+            },
+            {
+              "ne": "कु",
+              "rom": "ku"
+            },
+            {
+              "ne": "कू",
+              "rom": "kū"
+            },
+            {
+              "ne": "मा",
+              "rom": "mā"
+            },
+            {
+              "ne": "नि",
+              "rom": "ni"
+            },
+            {
+              "ne": "पु",
+              "rom": "pu"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-m1-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "की",
+          "rom": "kī",
+          "accept": [
+            "kii",
+            "kee"
+          ],
+          "choices": [
+            "ni",
+            "kī",
+            "kū",
+            "ki"
+          ]
+        },
+        {
+          "id": "car-m1-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "मा",
+          "rom": "mā",
+          "accept": [
+            "maa"
+          ],
+          "choices": [
+            "ni",
+            "kā",
+            "mā",
+            "ki"
+          ]
+        },
+        {
+          "id": "car-m1-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "का",
+          "rom": "kā",
+          "accept": [
+            "kaa"
+          ],
+          "choices": [
+            "mā",
+            "ku",
+            "kū",
+            "kā"
+          ]
+        },
+        {
+          "id": "car-m1-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "कू",
+          "rom": "kū",
+          "accept": [
+            "kuu",
+            "koo"
+          ],
+          "choices": [
+            "ni",
+            "pu",
+            "kū",
+            "mā"
+          ]
+        },
+        {
+          "id": "car-m1-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "कु",
+          "rom": "ku",
+          "choices": [
+            "ku",
+            "mā",
+            "ni",
+            "pu"
+          ]
+        },
+        {
+          "id": "car-m1-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "कि",
+          "rom": "ki",
+          "choices": [
+            "कि",
+            "कु",
+            "नि",
+            "मा"
+          ]
+        },
+        {
+          "id": "car-m1-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "का",
+          "rom": "kā",
+          "accept": [
+            "kaa"
+          ],
+          "choices": [
+            "नि",
+            "कु",
+            "पु",
+            "का"
+          ]
+        },
+        {
+          "id": "car-m1-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "की",
+          "rom": "kī",
+          "accept": [
+            "kii",
+            "kee"
+          ],
+          "choices": [
+            "कु",
+            "की",
+            "पु",
+            "कि"
+          ]
+        },
+        {
+          "id": "car-m1-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "कू",
+          "rom": "kū",
+          "accept": [
+            "kuu",
+            "koo"
+          ],
+          "choices": [
+            "कि",
+            "कू",
+            "नि",
+            "की"
+          ]
+        },
+        {
+          "id": "car-m1-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "कु",
+          "rom": "ku",
+          "choices": [
+            "कि",
+            "कू",
+            "की",
+            "कु"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "े ै ो ौ ृ",
+      "cours": [
+        {
+          "title": "Les autres matras",
+          "body": "`के` (ke), `कै` (kai), `को` (ko), `कौ` (kau), `कृ` (kri). Les signes de « e » et « ai » se placent au-dessus, ceux de « o » et « au » combinent une barre et un trait au-dessus.",
+          "table": [
+            {
+              "ne": "के",
+              "rom": "ke"
+            },
+            {
+              "ne": "कै",
+              "rom": "kai"
+            },
+            {
+              "ne": "को",
+              "rom": "ko"
+            },
+            {
+              "ne": "कौ",
+              "rom": "kau"
+            },
+            {
+              "ne": "कृ",
+              "rom": "kri"
+            },
+            {
+              "ne": "मे",
+              "rom": "me"
+            },
+            {
+              "ne": "तो",
+              "rom": "to"
+            },
+            {
+              "ne": "दै",
+              "rom": "dai"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-m2-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "कौ",
+          "rom": "kau",
+          "choices": [
+            "ko",
+            "kau",
+            "ke",
+            "ku"
+          ]
+        },
+        {
+          "id": "car-m2-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "कृ",
+          "rom": "kri",
+          "accept": [
+            "kṛ"
+          ],
+          "choices": [
+            "kri",
+            "me",
+            "mā",
+            "ku"
+          ]
+        },
+        {
+          "id": "car-m2-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "कै",
+          "rom": "kai",
+          "choices": [
+            "ni",
+            "pu",
+            "kai",
+            "me"
+          ]
+        },
+        {
+          "id": "car-m2-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "को",
+          "rom": "ko",
+          "choices": [
+            "kai",
+            "ko",
+            "ke",
+            "to"
+          ]
+        },
+        {
+          "id": "car-m2-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "मे",
+          "rom": "me",
+          "choices": [
+            "kū",
+            "pu",
+            "ku",
+            "me"
+          ]
+        },
+        {
+          "id": "car-m2-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "मे",
+          "rom": "me",
+          "choices": [
+            "के",
+            "मे",
+            "दै",
+            "कृ"
+          ]
+        },
+        {
+          "id": "car-m2-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "के",
+          "rom": "ke",
+          "choices": [
+            "कू",
+            "कृ",
+            "के",
+            "की"
+          ]
+        },
+        {
+          "id": "car-m2-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "तो",
+          "rom": "to",
+          "choices": [
+            "मे",
+            "का",
+            "तो",
+            "मा"
+          ]
+        },
+        {
+          "id": "car-m2-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "दै",
+          "rom": "dai",
+          "choices": [
+            "नि",
+            "दै",
+            "मे",
+            "कि"
+          ]
+        },
+        {
+          "id": "car-m2-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "कौ",
+          "rom": "kau",
+          "choices": [
+            "कौ",
+            "को",
+            "कै",
+            "तो"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "Nasales, souffle et halanta",
+      "cours": [
+        {
+          "title": "Quatre petits signes",
+          "body": "- `ं` (anusvara) : une **nasale** devant la consonne suivante (संसार, sansār).\n- `ँ` (chandrabindu) : la voyelle est **nasalisée** (आँखा, ā̃khā).\n- `ः` (visarga) : un léger souffle (दुःख).\n- `्` (halanta) : **supprime le a inhérent** : `क्` = k.",
+          "table": [
+            {
+              "ne": "आँखा",
+              "rom": "ā̃khā",
+              "fr": "œil"
+            },
+            {
+              "ne": "संसार",
+              "rom": "sansār",
+              "fr": "monde"
+            },
+            {
+              "ne": "दुःख",
+              "rom": "dukha",
+              "fr": "peine, chagrin"
+            },
+            {
+              "ne": "काँ",
+              "rom": "kā̃"
+            },
+            {
+              "ne": "कं",
+              "rom": "kaṃ"
+            },
+            {
+              "ne": "क्",
+              "rom": "k"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-m3-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "क्",
+          "rom": "k",
+          "accept": [],
+          "choices": [
+            "sansār",
+            "dukha",
+            "kaṃ",
+            "k"
+          ]
+        },
+        {
+          "id": "car-m3-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "काँ",
+          "rom": "kā̃",
+          "accept": [
+            "kan",
+            "kaan"
+          ],
+          "choices": [
+            "kā̃",
+            "k",
+            "ā̃khā",
+            "sansār"
+          ]
+        },
+        {
+          "id": "car-m3-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "कं",
+          "rom": "kaṃ",
+          "accept": [
+            "kam",
+            "kan"
+          ],
+          "choices": [
+            "kā̃",
+            "kaṃ",
+            "k",
+            "sansār"
+          ]
+        },
+        {
+          "id": "car-m3-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "संसार",
+          "rom": "sansār",
+          "fr": "monde",
+          "accept": [
+            "sansar",
+            "samsar"
+          ],
+          "choices": [
+            "k",
+            "dukha",
+            "kaṃ",
+            "sansār"
+          ]
+        },
+        {
+          "id": "car-m3-5",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "कं",
+          "rom": "kaṃ",
+          "accept": [
+            "kam",
+            "kan"
+          ],
+          "choices": [
+            "दुःख",
+            "कं",
+            "आँखा",
+            "काँ"
+          ]
+        },
+        {
+          "id": "car-m3-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "दुःख",
+          "rom": "dukha",
+          "fr": "peine, chagrin",
+          "accept": [
+            "duhkha",
+            "dukkha"
+          ],
+          "choices": [
+            "काँ",
+            "दुःख",
+            "क्",
+            "कं"
+          ]
+        },
+        {
+          "id": "car-m3-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "काँ",
+          "rom": "kā̃",
+          "accept": [
+            "kan",
+            "kaan"
+          ],
+          "choices": [
+            "काँ",
+            "कं",
+            "दुःख",
+            "आँखा"
+          ]
+        },
+        {
+          "id": "car-m3-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "क्",
+          "rom": "k",
+          "accept": [],
+          "choices": [
+            "आँखा",
+            "संसार",
+            "दुःख",
+            "क्"
+          ]
+        }
+      ]
+    }
+  ],
+  "test": {
+    "size": 10
+  }
+}

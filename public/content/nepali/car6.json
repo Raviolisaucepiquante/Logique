@@ -1,0 +1,429 @@
+{
+  "id": "car6",
+  "title": "Lire des mots",
+  "summary": "Mettre tout ensemble : lire des mots courants.",
+  "section": "caracteres",
+  "lessons": [
+    {
+      "id": "w1",
+      "title": "Mots simples",
+      "cours": [
+        {
+          "title": "Le a final ne se prononce pas",
+          "body": "En fin de mot, le **a inhérent disparaît** à l'oral : `घर` se lit **ghar** (et non ghara), `नेपाल` se lit **nepāl**.\n\nLis syllabe par syllabe : ने-पा-ल.",
+          "table": [
+            {
+              "ne": "नेपाल",
+              "rom": "nepāl",
+              "fr": "Népal"
+            },
+            {
+              "ne": "घर",
+              "rom": "ghar",
+              "fr": "maison"
+            },
+            {
+              "ne": "नाम",
+              "rom": "nām",
+              "fr": "nom"
+            },
+            {
+              "ne": "पानी",
+              "rom": "pānī",
+              "fr": "eau"
+            },
+            {
+              "ne": "चिया",
+              "rom": "ciyā",
+              "fr": "thé"
+            },
+            {
+              "ne": "आमा",
+              "rom": "āmā",
+              "fr": "mère"
+            },
+            {
+              "ne": "दाल",
+              "rom": "dāl",
+              "fr": "lentilles"
+            },
+            {
+              "ne": "भात",
+              "rom": "bhāt",
+              "fr": "riz cuit"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-w1-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "नाम",
+          "rom": "nām",
+          "fr": "nom",
+          "accept": [
+            "naam"
+          ],
+          "choices": [
+            "dāl",
+            "nepāl",
+            "nām",
+            "pānī"
+          ]
+        },
+        {
+          "id": "car-w1-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "चिया",
+          "rom": "ciyā",
+          "fr": "thé",
+          "accept": [
+            "chiya",
+            "chiyaa"
+          ],
+          "choices": [
+            "āmā",
+            "ciyā",
+            "nepāl",
+            "dāl"
+          ]
+        },
+        {
+          "id": "car-w1-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "भात",
+          "rom": "bhāt",
+          "fr": "riz cuit",
+          "accept": [
+            "bhat"
+          ],
+          "choices": [
+            "bhāt",
+            "nepāl",
+            "pānī",
+            "dāl"
+          ]
+        },
+        {
+          "id": "car-w1-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "आमा",
+          "rom": "āmā",
+          "fr": "mère",
+          "accept": [
+            "ama",
+            "aama"
+          ],
+          "choices": [
+            "āmā",
+            "dāl",
+            "bhāt",
+            "pānī"
+          ]
+        },
+        {
+          "id": "car-w1-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "पानी",
+          "rom": "pānī",
+          "fr": "eau",
+          "accept": [
+            "pani",
+            "paani"
+          ],
+          "choices": [
+            "dāl",
+            "pānī",
+            "nām",
+            "ciyā"
+          ]
+        },
+        {
+          "id": "car-w1-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "चिया",
+          "rom": "ciyā",
+          "fr": "thé",
+          "accept": [
+            "chiya",
+            "chiyaa"
+          ],
+          "choices": [
+            "दाल",
+            "चिया",
+            "आमा",
+            "पानी"
+          ]
+        },
+        {
+          "id": "car-w1-7",
+          "type": "glyph",
+          "mode": "type",
+          "ne": "नेपाल",
+          "rom": "nepāl",
+          "fr": "Népal",
+          "accept": [
+            "nepal"
+          ]
+        },
+        {
+          "id": "car-w1-8",
+          "type": "glyph",
+          "mode": "type",
+          "ne": "घर",
+          "rom": "ghar",
+          "fr": "maison"
+        },
+        {
+          "id": "car-w1-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "दाल",
+          "rom": "dāl",
+          "fr": "lentilles",
+          "accept": [
+            "dal"
+          ],
+          "choices": [
+            "आमा",
+            "दाल",
+            "चिया",
+            "पानी"
+          ]
+        },
+        {
+          "id": "car-w1-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "नाम",
+          "rom": "nām",
+          "fr": "nom",
+          "accept": [
+            "naam"
+          ],
+          "choices": [
+            "दाल",
+            "नाम",
+            "चिया",
+            "नेपाल"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "title": "Mots plus longs",
+      "cours": [
+        {
+          "title": "Lire avec les conjointes",
+          "body": "Repère d'abord les conjointes, puis lis syllabe par syllabe : न-म-स्ते, ध-न्य-वा-द, वि-द्या-र्थी.",
+          "table": [
+            {
+              "ne": "नमस्ते",
+              "rom": "namaste",
+              "fr": "bonjour"
+            },
+            {
+              "ne": "धन्यवाद",
+              "rom": "dhanyavād",
+              "fr": "merci"
+            },
+            {
+              "ne": "काठमाडौं",
+              "rom": "kāṭhmāḍaũ",
+              "fr": "Katmandou"
+            },
+            {
+              "ne": "विद्यार्थी",
+              "rom": "vidyārthī",
+              "fr": "étudiant"
+            },
+            {
+              "ne": "साथी",
+              "rom": "sāthī",
+              "fr": "ami"
+            },
+            {
+              "ne": "हिमाल",
+              "rom": "himāl",
+              "fr": "montagnes enneigées"
+            },
+            {
+              "ne": "सगरमाथा",
+              "rom": "sagarmāthā",
+              "fr": "Everest"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-w2-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "हिमाल",
+          "rom": "himāl",
+          "fr": "montagnes enneigées",
+          "accept": [
+            "himal"
+          ],
+          "choices": [
+            "himāl",
+            "kāṭhmāḍaũ",
+            "namaste",
+            "sāthī"
+          ]
+        },
+        {
+          "id": "car-w2-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "साथी",
+          "rom": "sāthī",
+          "fr": "ami",
+          "accept": [
+            "sathi"
+          ],
+          "choices": [
+            "himāl",
+            "kāṭhmāḍaũ",
+            "sagarmāthā",
+            "sāthī"
+          ]
+        },
+        {
+          "id": "car-w2-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "सगरमाथा",
+          "rom": "sagarmāthā",
+          "fr": "Everest",
+          "accept": [
+            "sagarmatha"
+          ],
+          "choices": [
+            "himāl",
+            "sagarmāthā",
+            "vidyārthī",
+            "sāthī"
+          ]
+        },
+        {
+          "id": "car-w2-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "धन्यवाद",
+          "rom": "dhanyavād",
+          "fr": "merci",
+          "accept": [
+            "dhanyabad",
+            "dhanyabaad",
+            "dhanyawad"
+          ],
+          "choices": [
+            "himāl",
+            "dhanyavād",
+            "kāṭhmāḍaũ",
+            "sāthī"
+          ]
+        },
+        {
+          "id": "car-w2-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "काठमाडौं",
+          "rom": "kāṭhmāḍaũ",
+          "fr": "Katmandou",
+          "accept": [
+            "kathmandu",
+            "kathmadau",
+            "kathmandau"
+          ],
+          "choices": [
+            "sāthī",
+            "kāṭhmāḍaũ",
+            "dhanyavād",
+            "himāl"
+          ]
+        },
+        {
+          "id": "car-w2-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "सगरमाथा",
+          "rom": "sagarmāthā",
+          "fr": "Everest",
+          "accept": [
+            "sagarmatha"
+          ],
+          "choices": [
+            "धन्यवाद",
+            "काठमाडौं",
+            "सगरमाथा",
+            "साथी"
+          ]
+        },
+        {
+          "id": "car-w2-7",
+          "type": "glyph",
+          "mode": "type",
+          "ne": "धन्यवाद",
+          "rom": "dhanyavād",
+          "fr": "merci",
+          "accept": [
+            "dhanyabad",
+            "dhanyabaad",
+            "dhanyawad"
+          ]
+        },
+        {
+          "id": "car-w2-8",
+          "type": "glyph",
+          "mode": "type",
+          "ne": "विद्यार्थी",
+          "rom": "vidyārthī",
+          "fr": "étudiant",
+          "accept": [
+            "bidyarthi",
+            "vidyarthi",
+            "vidhyarthi"
+          ]
+        },
+        {
+          "id": "car-w2-9",
+          "type": "glyph",
+          "mode": "type",
+          "ne": "सगरमाथा",
+          "rom": "sagarmāthā",
+          "fr": "Everest",
+          "accept": [
+            "sagarmatha"
+          ]
+        },
+        {
+          "id": "car-w2-10",
+          "type": "glyph",
+          "mode": "type",
+          "ne": "विद्यार्थी",
+          "rom": "vidyārthī",
+          "fr": "étudiant",
+          "accept": [
+            "bidyarthi",
+            "vidyarthi",
+            "vidhyarthi"
+          ]
+        }
+      ]
+    }
+  ],
+  "test": {
+    "size": 10
+  }
+}

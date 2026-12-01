@@ -572,3 +572,160 @@ h3 { font-size: 1rem; font-weight: 600; }
 .auth-msg.bad { color: var(--bad); }
 @media (hover: hover) { .btn-google:hover { background: var(--surface-2); } }
 @media (max-width: 560px) { .email-form .btn { width: 100%; } }
+
+/* ==========================================================================
+   Matières, sections et langues
+   ========================================================================== */
+:root { --font-ne: "Noto Sans Devanagari", "Nirmala UI", "Mangal", "Kohinoor Devanagari", "Devanagari Sangam MN", sans-serif; }
+[lang="ne"], .ne, .glyph, .char-ne { font-family: var(--font-ne); }
+.hide-rom .rom { display: none; }
+
+/* Accueil : choix de la matière */
+.home-title { font-size: 1.35rem; margin: 8px 0 18px; }
+.subjects { display: grid; gap: 14px; }
+.subject {
+  display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 16px; text-align: left; width: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; cursor: pointer;
+  box-shadow: var(--shadow); transition: transform 0.12s, border-color 0.12s;
+}
+.subject:active { transform: translateY(1px); }
+@media (hover: hover) { .subject:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); } }
+.subject-glyph { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; font-size: 2rem; background: var(--accent-soft); color: var(--accent); font-family: var(--font-f); }
+.subject-nepali .subject-glyph { font-family: var(--font-ne); background: color-mix(in srgb, #c0392b 14%, var(--surface)); color: #b8392e; }
+.subject-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.subject-body strong { font-size: 1.1rem; }
+.subject-desc { color: var(--muted); font-size: 0.92rem; }
+.subject-meta { color: var(--muted); font-size: 0.85rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.subject .arrow { color: var(--muted); font-size: 1.3rem; }
+
+/* En-tête de matière et onglets de section */
+.module-head { margin-bottom: 18px; }
+.crumb { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+.crumb .icon { width: 1em; height: 1em; }
+.module-head .module-title { margin: 6px 0 12px; }
+.section-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.section-tabs::-webkit-scrollbar { display: none; }
+.section-tab { padding: 10px 14px; color: var(--muted); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; font-weight: 500; }
+.section-tab.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 650; }
+.section-desc { margin: 0 0 12px; }
+
+/* Texte népalais : devanagari et romanisation */
+.ne-text { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+.ne-stack { display: inline-flex; flex-direction: column; line-height: 1.3; }
+.ne-text .ne { font-size: 1.15em; }
+.ne-text .rom { font-size: 0.8em; color: var(--muted); font-style: italic; }
+.ne-text.big .ne { font-size: 1.7rem; font-weight: 500; }
+.ne-text.big .rom { font-size: 1rem; }
+.speak-btn { border: none; background: var(--accent-soft); color: var(--accent); border-radius: 50%; width: 38px; height: 38px; display: grid; place-items: center; cursor: pointer; flex: none; }
+.speak-btn .icon { width: 20px; height: 20px; }
+
+/* Exercices de langue */
+.lang-source { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 0 0 16px; }
+.lang-source.fr { font-size: 1.3rem; font-weight: 500; }
+.lang-input { width: 100%; font-size: 1.3rem; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--text); font-family: var(--font-ne), var(--font); }
+.lang-input:focus { outline: none; border-color: var(--accent); }
+.ex-lang .choice .ne-text .ne { font-size: 1.2rem; }
+
+.wb-line { min-height: 64px; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; padding: 10px 0 14px; border-bottom: 2px solid var(--line); margin-bottom: 18px; }
+.wb-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.wb-tile { border: 2px solid var(--line); border-bottom-width: 4px; background: var(--surface); border-radius: 12px; padding: 8px 14px; font-size: 1.05rem; cursor: pointer; min-height: 46px; transition: transform 0.08s; color: var(--text); }
+.wb-tile:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+.wb-tile.used { visibility: hidden; }
+.wb-tile .ne-text .ne { font-size: 1.15rem; }
+
+.listen-controls { display: flex; gap: 14px; justify-content: center; margin: 4px 0 20px; }
+.listen-btn { width: 76px; height: 76px; border-radius: 20px; border: none; background: var(--accent); color: var(--accent-text); cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 60%, #000); }
+.listen-btn .icon { width: 34px; height: 34px; }
+.listen-btn.slow { width: 60px; height: 60px; align-self: flex-end; display: flex; flex-direction: column; justify-content: center; gap: 0; }
+.listen-btn.slow .icon { width: 24px; height: 24px; }
+.listen-btn small { font-size: 0.7rem; }
+
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pairs-col { display: grid; gap: 10px; align-content: start; }
+.pair { border: 2px solid var(--line); border-bottom-width: 4px; background: var(--surface); border-radius: 12px; padding: 10px 12px; min-height: 56px; cursor: pointer; font-size: 1.02rem; color: var(--text); }
+.pair.selected { border-color: var(--accent); background: var(--accent-soft); }
+.pair.matched { border-color: var(--ok); background: var(--ok-bg); opacity: 0.6; }
+.pair.wrong { border-color: var(--bad); background: var(--bad-bg); animation: shake 0.35s; }
+
+.cloze .ne-stack .blank { display: inline-block; min-width: 3.5em; border-bottom: 2px solid var(--accent); margin: 0 4px; text-align: center; }
+.cloze .blank.filled { color: var(--accent); }
+.cloze-fr { display: block; margin-top: 10px; color: var(--muted); }
+
+.glyph { font-size: 4.5rem; text-align: center; line-height: 1.4; margin: 8px 0 18px; }
+.glyph.rom-glyph { font-family: var(--font); font-style: italic; font-size: 2.6rem; }
+.glyph-choices { grid-template-columns: repeat(2, 1fr); }
+.glyph-choice { justify-content: center; font-size: 1.3rem; min-height: 64px; }
+.glyph-choice.deva { font-size: 2rem; }
+.glyph-choice .choice-num { display: none; }
+
+/* Clavier devanagari */
+.deva-keyboard { margin-top: 12px; }
+.deva-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.deva-tab { flex: 1; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 6px 0; font-family: var(--font-ne); cursor: pointer; color: var(--muted); }
+.deva-tab.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.deva-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.deva-key { flex-direction: column; height: 52px; min-width: 0; padding: 0; font-family: var(--font-ne); gap: 0; }
+.deva-key .dk-main { font-size: 1.35rem; line-height: 1.1; }
+.deva-key .dk-sub { font-size: 0.68rem; color: var(--muted); font-family: var(--font); }
+.deva-bottom { display: flex; gap: 6px; margin-top: 6px; }
+.deva-space { flex: 1; }
+.deva-space .dk-main { font-family: var(--font); font-size: 0.9rem; color: var(--muted); }
+
+/* Cours : tableaux de caractères et exemples népalais */
+.char-table { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin-top: 12px; }
+.char-cell { background: var(--surface-2); border-radius: 10px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; }
+.char-ne { font-size: 1.8rem; line-height: 1.3; }
+.char-rom { color: var(--accent); font-style: italic; }
+.char-fr { font-size: 0.75rem; color: var(--muted); text-align: center; }
+.ex-ne { margin: 0; }
+.ex-fr { color: var(--muted); margin: 2px 0 0; }
+
+/* Vocabulaire */
+.vocab-filters { margin: 4px 0 14px; }
+.vocab-theme h3 { margin: 18px 0 8px; }
+.vocab-list { list-style: none; padding: 0; margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.vocab-item { display: grid; grid-template-columns: minmax(140px, 1.2fr) 1.5fr auto auto; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
+.vocab-item:first-child { border-top: none; }
+.vocab-fr { display: flex; flex-direction: column; }
+.freq { font-size: 0.72rem; color: var(--muted); }
+.freq.f1 { color: var(--accent); font-weight: 600; }
+.pill { font-size: 0.72rem; border-radius: 99px; padding: 2px 8px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.pill.due { background: var(--bad-bg); color: var(--bad); }
+.pill.learning { background: var(--accent-soft); color: var(--accent); }
+.pill.known { background: var(--ok-bg); color: var(--ok); }
+
+/* Lecteur : romanisation et signalement */
+.rom-toggle { font-family: var(--font); font-style: italic; font-weight: 700; font-size: 0.85rem; padding: 6px 8px; }
+.rom-toggle[aria-pressed="false"] { text-decoration: line-through; opacity: 0.6; }
+.report-btn .icon { width: 1.1em; height: 1.1em; }
+
+/* Fenêtre de signalement */
+.modal-overlay { position: fixed; inset: 0; background: rgb(0 0 0 / 0.4); display: grid; place-items: center; z-index: 50; padding: 16px; animation: enter 0.2s ease both; }
+.modal { background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 22px; width: min(460px, 100%); display: grid; gap: 12px; box-shadow: 0 10px 40px rgb(0 0 0 / 0.25); }
+.modal h2 { margin: 0; }
+.modal textarea { resize: vertical; font: inherit; }
+.modal-actions { justify-content: flex-end; }
+.report-list { list-style: none; padding: 0; margin: 0; }
+.report-list li { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
+.report-list p { margin: 4px 0 0; }
+
+@media (max-width: 560px) {
+  .subject { grid-template-columns: 52px 1fr; padding: 14px; gap: 12px; }
+  .subject-glyph { width: 52px; height: 52px; font-size: 1.6rem; }
+  .subject .arrow { display: none; }
+  .vocab-item { grid-template-columns: 1fr auto; }
+  .vocab-item .freq { display: none; }
+  .pairs { gap: 8px; }
+  .pair { padding: 8px; font-size: 0.95rem; }
+  .glyph { font-size: 3.6rem; }
+  .deva-keys { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .deva-key { height: 48px; }
+}
+
+/* L'attribut hidden doit toujours masquer, même sur les éléments stylés en flex ou grid. */
+[hidden] { display: none !important; }
+
+@media (max-width: 560px) {
+  .section-tabs { gap: 0; }
+  .section-tab { flex: 1 1 0; text-align: center; padding: 10px 2px; font-size: 0.86rem; }
+}

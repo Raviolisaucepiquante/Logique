@@ -1,0 +1,651 @@
+{
+  "id": "car3",
+  "title": "Consonnes (2)",
+  "summary": "Dentales, labiales, semi-voyelles, sifflantes et lettres composées.",
+  "section": "caracteres",
+  "lessons": [
+    {
+      "id": "c4",
+      "title": "त थ द ध न",
+      "cours": [
+        {
+          "title": "Les dentales",
+          "body": "La langue touche **les dents** : `त` est un « t » français, plus doux que `ट`.\n\n`थ` (tha) est un t aspiré, pas le « th » anglais.",
+          "table": [
+            {
+              "ne": "त",
+              "rom": "ta"
+            },
+            {
+              "ne": "थ",
+              "rom": "tha"
+            },
+            {
+              "ne": "द",
+              "rom": "da"
+            },
+            {
+              "ne": "ध",
+              "rom": "dha"
+            },
+            {
+              "ne": "न",
+              "rom": "na"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-c4-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "न",
+          "rom": "na",
+          "choices": [
+            "ta",
+            "na",
+            "da",
+            "ṇa"
+          ]
+        },
+        {
+          "id": "car-c4-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "द",
+          "rom": "da",
+          "choices": [
+            "ṭha",
+            "ṇa",
+            "na",
+            "da"
+          ]
+        },
+        {
+          "id": "car-c4-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "त",
+          "rom": "ta",
+          "choices": [
+            "ṭha",
+            "ta",
+            "ḍa",
+            "dha"
+          ]
+        },
+        {
+          "id": "car-c4-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "थ",
+          "rom": "tha",
+          "choices": [
+            "ṭha",
+            "ḍa",
+            "tha",
+            "ḍha"
+          ]
+        },
+        {
+          "id": "car-c4-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ध",
+          "rom": "dha",
+          "choices": [
+            "dha",
+            "tha",
+            "ṭa",
+            "ṇa"
+          ]
+        },
+        {
+          "id": "car-c4-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "त",
+          "rom": "ta",
+          "choices": [
+            "न",
+            "त",
+            "द",
+            "ढ"
+          ]
+        },
+        {
+          "id": "car-c4-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ध",
+          "rom": "dha",
+          "choices": [
+            "द",
+            "न",
+            "ध",
+            "ड"
+          ]
+        },
+        {
+          "id": "car-c4-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "द",
+          "rom": "da",
+          "choices": [
+            "ठ",
+            "द",
+            "ध",
+            "ट"
+          ]
+        },
+        {
+          "id": "car-c4-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "न",
+          "rom": "na",
+          "choices": [
+            "द",
+            "ड",
+            "ढ",
+            "न"
+          ]
+        },
+        {
+          "id": "car-c4-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "थ",
+          "rom": "tha",
+          "choices": [
+            "थ",
+            "न",
+            "ट",
+            "ढ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "प फ ब भ म",
+      "cours": [
+        {
+          "title": "Les labiales",
+          "body": "Avec les lèvres. `फ` (pha) est un p aspiré, souvent prononcé presque comme « f ».",
+          "table": [
+            {
+              "ne": "प",
+              "rom": "pa"
+            },
+            {
+              "ne": "फ",
+              "rom": "pha"
+            },
+            {
+              "ne": "ब",
+              "rom": "ba"
+            },
+            {
+              "ne": "भ",
+              "rom": "bha"
+            },
+            {
+              "ne": "म",
+              "rom": "ma"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-c5-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "प",
+          "rom": "pa",
+          "choices": [
+            "pha",
+            "bha",
+            "pa",
+            "ba"
+          ]
+        },
+        {
+          "id": "car-c5-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "म",
+          "rom": "ma",
+          "choices": [
+            "ba",
+            "pha",
+            "ma",
+            "bha"
+          ]
+        },
+        {
+          "id": "car-c5-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "भ",
+          "rom": "bha",
+          "choices": [
+            "ma",
+            "pa",
+            "bha",
+            "ba"
+          ]
+        },
+        {
+          "id": "car-c5-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ब",
+          "rom": "ba",
+          "choices": [
+            "ba",
+            "ma",
+            "pha",
+            "pa"
+          ]
+        },
+        {
+          "id": "car-c5-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "फ",
+          "rom": "pha",
+          "accept": [
+            "fa"
+          ],
+          "choices": [
+            "pha",
+            "bha",
+            "ba",
+            "pa"
+          ]
+        },
+        {
+          "id": "car-c5-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ब",
+          "rom": "ba",
+          "choices": [
+            "ब",
+            "प",
+            "भ",
+            "म"
+          ]
+        },
+        {
+          "id": "car-c5-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "प",
+          "rom": "pa",
+          "choices": [
+            "प",
+            "म",
+            "ब",
+            "फ"
+          ]
+        },
+        {
+          "id": "car-c5-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "भ",
+          "rom": "bha",
+          "choices": [
+            "प",
+            "ब",
+            "म",
+            "भ"
+          ]
+        },
+        {
+          "id": "car-c5-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "फ",
+          "rom": "pha",
+          "accept": [
+            "fa"
+          ],
+          "choices": [
+            "फ",
+            "म",
+            "भ",
+            "ब"
+          ]
+        },
+        {
+          "id": "car-c5-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "म",
+          "rom": "ma",
+          "choices": [
+            "म",
+            "भ",
+            "ब",
+            "फ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "य र ल व श ष स ह",
+      "cours": [
+        {
+          "title": "Semi-voyelles et sifflantes",
+          "body": "- `व` se prononce « b » ou « w » selon les mots et les régions.\n- `श`, `ष` et `स` se prononcent tous **« s »** en népali courant ; l'écriture garde la différence.\n- `ह` : « h » soufflé.",
+          "table": [
+            {
+              "ne": "य",
+              "rom": "ya"
+            },
+            {
+              "ne": "र",
+              "rom": "ra"
+            },
+            {
+              "ne": "ल",
+              "rom": "la"
+            },
+            {
+              "ne": "व",
+              "rom": "va"
+            },
+            {
+              "ne": "श",
+              "rom": "śa"
+            },
+            {
+              "ne": "ष",
+              "rom": "ṣa"
+            },
+            {
+              "ne": "स",
+              "rom": "sa"
+            },
+            {
+              "ne": "ह",
+              "rom": "ha"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-c6-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "स",
+          "rom": "sa",
+          "choices": [
+            "ra",
+            "sa",
+            "va",
+            "ha"
+          ]
+        },
+        {
+          "id": "car-c6-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "र",
+          "rom": "ra",
+          "choices": [
+            "śa",
+            "ra",
+            "ṣa",
+            "ya"
+          ]
+        },
+        {
+          "id": "car-c6-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ह",
+          "rom": "ha",
+          "choices": [
+            "ya",
+            "va",
+            "la",
+            "ha"
+          ]
+        },
+        {
+          "id": "car-c6-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ल",
+          "rom": "la",
+          "choices": [
+            "ya",
+            "śa",
+            "la",
+            "ṣa"
+          ]
+        },
+        {
+          "id": "car-c6-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "व",
+          "rom": "va",
+          "accept": [
+            "wa",
+            "ba"
+          ],
+          "choices": [
+            "la",
+            "ya",
+            "va",
+            "sa"
+          ]
+        },
+        {
+          "id": "car-c6-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "स",
+          "rom": "sa",
+          "choices": [
+            "श",
+            "स",
+            "ष",
+            "र"
+          ]
+        },
+        {
+          "id": "car-c6-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "र",
+          "rom": "ra",
+          "choices": [
+            "ह",
+            "य",
+            "र",
+            "ल"
+          ]
+        },
+        {
+          "id": "car-c6-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "व",
+          "rom": "va",
+          "accept": [
+            "wa",
+            "ba"
+          ],
+          "choices": [
+            "ह",
+            "श",
+            "व",
+            "ष"
+          ]
+        },
+        {
+          "id": "car-c6-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "य",
+          "rom": "ya",
+          "choices": [
+            "य",
+            "र",
+            "ह",
+            "व"
+          ]
+        },
+        {
+          "id": "car-c6-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ह",
+          "rom": "ha",
+          "choices": [
+            "श",
+            "ह",
+            "ल",
+            "य"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "क्ष त्र ज्ञ",
+      "cours": [
+        {
+          "title": "Trois lettres composées",
+          "body": "Elles comptent souvent comme des lettres de l'alphabet, mais sont formées de deux consonnes :\n- `क्ष` = क् + ष (« ch » aspiré, souvent « kch ») ;\n- `त्र` = त् + र ;\n- `ज्ञ` = ज् + ञ, prononcé **« gya »** en népali.",
+          "table": [
+            {
+              "ne": "क्ष",
+              "rom": "kṣa"
+            },
+            {
+              "ne": "त्र",
+              "rom": "tra"
+            },
+            {
+              "ne": "ज्ञ",
+              "rom": "gya"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-c7-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "त्र",
+          "rom": "tra",
+          "choices": [
+            "tha",
+            "ja",
+            "kṣa",
+            "tra"
+          ]
+        },
+        {
+          "id": "car-c7-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "क्ष",
+          "rom": "kṣa",
+          "accept": [
+            "ksha",
+            "chha",
+            "kshya"
+          ],
+          "choices": [
+            "kṣa",
+            "ja",
+            "tra",
+            "ta"
+          ]
+        },
+        {
+          "id": "car-c7-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ज्ञ",
+          "rom": "gya",
+          "accept": [
+            "jña",
+            "gyan"
+          ],
+          "choices": [
+            "kṣa",
+            "gya",
+            "tha",
+            "jha"
+          ]
+        },
+        {
+          "id": "car-c7-4",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "त्र",
+          "rom": "tra",
+          "choices": [
+            "क्ष",
+            "त",
+            "त्र",
+            "ज्ञ"
+          ]
+        },
+        {
+          "id": "car-c7-5",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ज्ञ",
+          "rom": "gya",
+          "accept": [
+            "jña",
+            "gyan"
+          ],
+          "choices": [
+            "थ",
+            "ज्ञ",
+            "ज",
+            "त"
+          ]
+        },
+        {
+          "id": "car-c7-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "क्ष",
+          "rom": "kṣa",
+          "accept": [
+            "ksha",
+            "chha",
+            "kshya"
+          ],
+          "choices": [
+            "थ",
+            "ज्ञ",
+            "त्र",
+            "क्ष"
+          ]
+        }
+      ]
+    }
+  ],
+  "test": {
+    "size": 10
+  }
+}

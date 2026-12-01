@@ -1,0 +1,392 @@
+{
+  "id": "car1",
+  "title": "Les voyelles",
+  "summary": "Les voyelles indépendantes, écrites en début de mot.",
+  "section": "caracteres",
+  "lessons": [
+    {
+      "id": "v1",
+      "title": "Voyelles (1)",
+      "cours": [
+        {
+          "title": "Lire le devanagari",
+          "body": "Le népali s'écrit en **devanagari**, comme le hindi et le sanskrit, de gauche à droite. Les lettres sont accrochées à une **barre horizontale** en haut.\n\nLes voyelles vont par paires : brève, puis longue (en népali parlé, la différence de durée est faible, mais l'écriture la note).",
+          "table": [
+            {
+              "ne": "अ",
+              "rom": "a"
+            },
+            {
+              "ne": "आ",
+              "rom": "ā"
+            },
+            {
+              "ne": "इ",
+              "rom": "i"
+            },
+            {
+              "ne": "ई",
+              "rom": "ī"
+            },
+            {
+              "ne": "उ",
+              "rom": "u"
+            },
+            {
+              "ne": "ऊ",
+              "rom": "ū"
+            }
+          ]
+        },
+        {
+          "title": "Prononciation",
+          "body": "- `अ` (a) se prononce comme un **« eu » bref** ou un « o » très ouvert, un peu comme dans « le ».\n- `आ` (ā) est un « a » franc.\n- `इ`/`ई` : « i » ; `उ`/`ऊ` : « ou »."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-v1-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "उ",
+          "rom": "u",
+          "choices": [
+            "ī",
+            "a",
+            "i",
+            "u"
+          ]
+        },
+        {
+          "id": "car-v1-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "आ",
+          "rom": "ā",
+          "accept": [
+            "aa"
+          ],
+          "choices": [
+            "ī",
+            "a",
+            "ā",
+            "ū"
+          ]
+        },
+        {
+          "id": "car-v1-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "अ",
+          "rom": "a",
+          "choices": [
+            "ū",
+            "u",
+            "ī",
+            "a"
+          ]
+        },
+        {
+          "id": "car-v1-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ऊ",
+          "rom": "ū",
+          "accept": [
+            "uu",
+            "oo"
+          ],
+          "choices": [
+            "ū",
+            "u",
+            "a",
+            "ā"
+          ]
+        },
+        {
+          "id": "car-v1-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ई",
+          "rom": "ī",
+          "accept": [
+            "ii",
+            "ee"
+          ],
+          "choices": [
+            "ī",
+            "ā",
+            "u",
+            "i"
+          ]
+        },
+        {
+          "id": "car-v1-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ऊ",
+          "rom": "ū",
+          "accept": [
+            "uu",
+            "oo"
+          ],
+          "choices": [
+            "अ",
+            "उ",
+            "इ",
+            "ऊ"
+          ]
+        },
+        {
+          "id": "car-v1-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "इ",
+          "rom": "i",
+          "choices": [
+            "ऊ",
+            "इ",
+            "ई",
+            "अ"
+          ]
+        },
+        {
+          "id": "car-v1-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "आ",
+          "rom": "ā",
+          "accept": [
+            "aa"
+          ],
+          "choices": [
+            "ई",
+            "आ",
+            "अ",
+            "ऊ"
+          ]
+        },
+        {
+          "id": "car-v1-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ई",
+          "rom": "ī",
+          "accept": [
+            "ii",
+            "ee"
+          ],
+          "choices": [
+            "अ",
+            "ऊ",
+            "ई",
+            "आ"
+          ]
+        },
+        {
+          "id": "car-v1-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "उ",
+          "rom": "u",
+          "choices": [
+            "ऊ",
+            "इ",
+            "ई",
+            "उ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "title": "Voyelles (2)",
+      "cours": [
+        {
+          "title": "Les autres voyelles",
+          "body": "- `ए` (e) : « é » ; `ऐ` (ai) : « aï ».\n- `ओ` (o) : « o » ; `औ` (au) : « aou ».\n- `ऋ` (ri) : vient du sanskrit, prononcé « ri ».\n- `अं` : voyelle suivie d'une nasale ; `अः` : suivie d'un léger souffle.",
+          "table": [
+            {
+              "ne": "ऋ",
+              "rom": "ri"
+            },
+            {
+              "ne": "ए",
+              "rom": "e"
+            },
+            {
+              "ne": "ऐ",
+              "rom": "ai"
+            },
+            {
+              "ne": "ओ",
+              "rom": "o"
+            },
+            {
+              "ne": "औ",
+              "rom": "au"
+            },
+            {
+              "ne": "अं",
+              "rom": "aṃ"
+            },
+            {
+              "ne": "अः",
+              "rom": "aḥ"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "car-v2-1",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "अं",
+          "rom": "aṃ",
+          "accept": [
+            "am",
+            "an"
+          ],
+          "choices": [
+            "aṃ",
+            "o",
+            "a",
+            "au"
+          ]
+        },
+        {
+          "id": "car-v2-2",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ऋ",
+          "rom": "ri",
+          "accept": [
+            "ṛ",
+            "ru"
+          ],
+          "choices": [
+            "aḥ",
+            "i",
+            "ī",
+            "ri"
+          ]
+        },
+        {
+          "id": "car-v2-3",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "औ",
+          "rom": "au",
+          "choices": [
+            "a",
+            "ā",
+            "u",
+            "au"
+          ]
+        },
+        {
+          "id": "car-v2-4",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ओ",
+          "rom": "o",
+          "choices": [
+            "o",
+            "a",
+            "e",
+            "i"
+          ]
+        },
+        {
+          "id": "car-v2-5",
+          "type": "glyph",
+          "mode": "to-rom",
+          "ne": "ए",
+          "rom": "e",
+          "choices": [
+            "i",
+            "ai",
+            "e",
+            "aḥ"
+          ]
+        },
+        {
+          "id": "car-v2-6",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "औ",
+          "rom": "au",
+          "choices": [
+            "ऊ",
+            "अः",
+            "उ",
+            "औ"
+          ]
+        },
+        {
+          "id": "car-v2-7",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "अः",
+          "rom": "aḥ",
+          "accept": [
+            "ah"
+          ],
+          "choices": [
+            "ए",
+            "ऊ",
+            "ऋ",
+            "अः"
+          ]
+        },
+        {
+          "id": "car-v2-8",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ऋ",
+          "rom": "ri",
+          "accept": [
+            "ṛ",
+            "ru"
+          ],
+          "choices": [
+            "ऊ",
+            "औ",
+            "इ",
+            "ऋ"
+          ]
+        },
+        {
+          "id": "car-v2-9",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ओ",
+          "rom": "o",
+          "choices": [
+            "अः",
+            "इ",
+            "ए",
+            "ओ"
+          ]
+        },
+        {
+          "id": "car-v2-10",
+          "type": "glyph",
+          "mode": "from-rom",
+          "ne": "ए",
+          "rom": "e",
+          "choices": [
+            "ई",
+            "ए",
+            "ऐ",
+            "अं"
+          ]
+        }
+      ]
+    }
+  ],
+  "test": {
+    "size": 10
+  }
+}

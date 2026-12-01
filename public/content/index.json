@@ -4,7 +4,56 @@
       "id": "logique",
       "title": "Logique formelle",
       "description": "De la logique propositionnelle à la logique modale.",
-      "chapters": ["ch0", "ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7"]
+      "chapters": [
+        "ch0",
+        "ch1",
+        "ch2",
+        "ch3",
+        "ch4",
+        "ch5",
+        "ch6",
+        "ch7"
+      ]
+    },
+    {
+      "id": "nepali",
+      "title": "Népalais",
+      "description": "Parler, lire et écrire le népali, en partant de zéro.",
+      "kind": "language",
+      "lang": "ne-NP",
+      "lexicon": "lexique",
+      "sections": [
+        {
+          "id": "parcours",
+          "title": "Parcours",
+          "chapterLabel": "Unité",
+          "description": "Des phrases utiles, thème par thème. Chaque leçon réutilise les mots des précédentes."
+        },
+        {
+          "id": "caracteres",
+          "title": "Caractères",
+          "chapterLabel": "Étape",
+          "description": "Apprendre à lire le devanagari, des voyelles aux mots entiers. Tu peux avancer ici en parallèle du parcours."
+        },
+        {
+          "id": "grammaire",
+          "title": "Grammaire",
+          "chapterLabel": "Partie",
+          "free": true,
+          "description": "Fiches courtes, chacune suivie d'exercices. Accessibles à tout moment."
+        }
+      ],
+      "chapters": [
+        "u1",
+        "u2",
+        "car1",
+        "car2",
+        "car3",
+        "car4",
+        "car5",
+        "car6",
+        "gram1"
+      ]
     }
   ]
 }

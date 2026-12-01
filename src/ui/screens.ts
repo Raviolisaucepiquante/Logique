@@ -1,11 +1,16 @@
-// Écrans hors leçon : chemin des leçons, page de cours, révision et carnet d'erreurs, réglages.
-import { chapterKey, type Catalog } from '../core/content';
+// Écrans hors leçon : accueil des matières, parcours d'une matière (par section), vocabulaire,
+// page de cours, révision et carnet d'erreurs, réglages.
+import { chapterKey, chaptersIn, sectionOf, sectionsOf, VOCAB_SECTION, wordKey, type Catalog } from '../core/content';
 import { today } from '../core/dates';
 import {
   currentStreak, dueKeys, exportProgress, importProgress, isChapterMastered, isChapterUnlocked,
   isLessonCompleted, isLessonUnlocked, isTestUnlocked, resetProgress, saveSettings, state, totalXpLocal, unresolvedErrorKeys,
 } from '../core/progress';
-import type { Chapter, Exercise, Module } from '../core/types';
+import type { Chapter, Exercise, Module, Word } from '../core/types';
+import { deleteReport, exportReports, loadReports, REPORT_CATEGORIES } from '../core/reports';
+import { isDue } from '../core/srs';
+import { canSpeak, initSpeech, speak, voiceName } from '../lang/speech';
+import { neText } from './devanagari';
 import { pretty } from '../logic/formula';
 import { formula, h, icon } from './dom';
 import { courseCard } from './player';
@@ -18,7 +23,7 @@ export interface Nav {
 
 type Tab = 'path' | 'review' | 'settings';
 const TABS: { id: Tab; label: string; hash: string; icon: string }[] = [
-  { id: 'path', label: 'Parcours', hash: '#/', icon: 'map' },
+  { id: 'path', label: 'Accueil', hash: '#/', icon: 'home' },
   { id: 'review', label: 'Révision', hash: '#/revision', icon: 'refresh' },
   { id: 'settings', label: 'Réglages', hash: '#/reglages', icon: 'gear' },
 ];
@@ -145,10 +150,13 @@ function chapterBlock(m: Module, c: Chapter, ci: number, nav: Nav): HTMLElement 
       best !== undefined && !mastered ? h('small', null, ` · meilleur : ${Math.round(best * 100)} %`) : null),
   ));
 
+  const section = sectionOf(m, c);
+  const pos = chaptersIn(m, section.id).findIndex((x) => x.ci === ci);
+  const label = section.chapterLabel ? `${section.chapterLabel} ${pos + 1}` : `Chapitre ${ci}`;
   return h('section', { class: `chapter ${unlocked ? '' : 'is-locked'} ${mastered ? 'is-mastered' : ''}` },
     h('div', { class: 'chapter-head' },
       h('div', null,
-        h('p', { class: 'kicker' }, `Chapitre ${ci}`),
+        h('p', { class: 'kicker' }, label),
         h('h2', null, c.title),
         h('p', { class: 'chapter-summary' }, c.summary),
       ),
@@ -159,32 +167,159 @@ function chapterBlock(m: Module, c: Chapter, ci: number, nav: Nav): HTMLElement 
         onclick: () => nav.go(`#/cours/${m.id}/${c.id}`),
       }, icon('book'), 'Cours'),
     ),
-    unlocked ? null : h('p', { class: 'lock-note' }, icon('lock'), 'Maîtrise le chapitre précédent pour débloquer celui-ci.'),
+    unlocked ? null : h('p', { class: 'lock-note' }, icon('lock'), section.chapterLabel
+      ? `Réussis le test de l'${section.chapterLabel.toLowerCase()} précédente pour débloquer celle-ci.`
+      : 'Maîtrise le chapitre précédent pour débloquer celui-ci.'),
     h('div', { class: 'path' }, ...nodes),
   );
 }
 
-export function pathScreen(catalog: Catalog, nav: Nav): HTMLElement {
-  const due = dueKeys(catalog).length;
+function lessonCounts(m: Module): { done: number; total: number } {
+  const total = m.chapters.reduce((n, c) => n + c.lessons.length, 0);
+  const done = m.chapters.reduce((n, c) => n + c.lessons.filter((l) => isLessonCompleted(m, c, l.id)).length, 0);
+  return { done, total };
+}
+
+function dueCallout(n: number, hash: string, nav: Nav): HTMLElement | null {
+  return n ? h('a', {
+    href: hash,
+    class: 'review-callout',
+    onclick: (e: Event) => { e.preventDefault(); nav.go(hash); },
+  }, `${n} exercice${n > 1 ? 's' : ''} à revoir aujourd'hui`, h('span', { class: 'arrow' }, '→')) : null;
+}
+
+/** Route d'une matière (et de sa section). */
+export const moduleRoute = (moduleId: string, sectionId?: string) => `#/m/${moduleId}${sectionId ? `/${sectionId}` : ''}`;
+
+/** Accueil : choix de la matière. */
+export function homeScreen(catalog: Catalog, nav: Nav): HTMLElement {
   return pageWithAside(catalog, 'path', nav, summaryAside(catalog, nav),
-    due ? h('a', {
-      href: '#/revision',
-      class: 'review-callout',
-      onclick: (e: Event) => { e.preventDefault(); nav.go('#/revision'); },
-    }, `${due} exercice${due > 1 ? 's' : ''} à revoir aujourd'hui`, h('span', { class: 'arrow' }, '→')) : null,
-    ...catalog.modules.map((m) => h('div', { class: 'module' },
-      catalog.modules.length > 1 ? h('h1', { class: 'module-title' }, m.title) : null,
-      ...m.chapters.map((c, ci) => chapterBlock(m, c, ci, nav)),
-    )),
+    h('h1', { class: 'home-title' }, 'Que veux-tu apprendre aujourd\'hui ?'),
+    h('div', { class: 'subjects' }, ...catalog.modules.map((m) => {
+      const { done, total } = lessonCounts(m);
+      const due = dueKeys(catalog, undefined, m.id).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return h('button', {
+        type: 'button',
+        class: `subject subject-${m.id}`,
+        onclick: () => nav.go(moduleRoute(m.id)),
+      },
+      h('span', { class: 'subject-glyph', 'aria-hidden': 'true', lang: m.kind === 'language' ? 'ne' : undefined }, m.kind === 'language' ? 'क' : '∧'),
+      h('span', { class: 'subject-body' },
+        h('strong', null, m.title),
+        h('span', { class: 'subject-desc' }, m.description ?? ''),
+        h('span', { class: 'aside-progress' }, h('span', { class: 'aside-bar', style: `width:${pct}%` })),
+        h('span', { class: 'subject-meta' }, `${done} leçon${done > 1 ? 's' : ''} sur ${total}`, due ? h('span', { class: 'badge' }, `${due} à revoir`) : null),
+      ),
+      h('span', { class: 'arrow' }, '→'));
+    })),
   );
 }
+
+/** Onglets d'une matière : ses sections, plus le vocabulaire si elle a un lexique. */
+function sectionTabs(m: Module, active: string, nav: Nav): HTMLElement | null {
+  const tabs = [...sectionsOf(m).map((s) => ({ id: s.id, title: s.title })), ...(m.lexicon ? [{ id: VOCAB_SECTION, title: 'Vocabulaire' }] : [])];
+  if (tabs.length < 2) return null;
+  return h('nav', { class: 'section-tabs', 'aria-label': `Parties : ${m.title}` }, ...tabs.map((t) => h('a', {
+    href: moduleRoute(m.id, t.id),
+    class: `section-tab ${t.id === active ? 'active' : ''}`,
+    'aria-current': t.id === active ? 'page' : null,
+    onclick: (e: Event) => { e.preventDefault(); nav.go(moduleRoute(m.id, t.id)); },
+  }, t.title)));
+}
+
+function moduleHeader(m: Module, active: string, nav: Nav): HTMLElement {
+  return h('div', { class: 'module-head' },
+    h('a', { href: '#/', class: 'crumb', onclick: (e: Event) => { e.preventDefault(); nav.go('#/'); } }, icon('back'), 'Accueil'),
+    h('h1', { class: 'module-title' }, m.title),
+    sectionTabs(m, active, nav),
+  );
+}
+
+/** Parcours d'une matière, section par section. */
+export function pathScreen(catalog: Catalog, nav: Nav, m: Module, sectionId?: string): HTMLElement {
+  const section = sectionsOf(m).find((s) => s.id === sectionId) ?? sectionsOf(m)[0];
+  const due = dueKeys(catalog, undefined, m.id).length;
+  return pageWithAside(catalog, 'path', nav, summaryAside(catalog, nav),
+    moduleHeader(m, section.id, nav),
+    dueCallout(due, `#/revision`, nav),
+    section.description ? h('p', { class: 'section-desc muted' }, section.description) : null,
+    h('div', { class: 'module' }, ...chaptersIn(m, section.id).map(({ c, ci }) => chapterBlock(m, c, ci, nav))),
+  );
+}
+
+// --- Vocabulaire ------------------------------------------------------------------
+
+type WordStatus = 'new' | 'due' | 'learning' | 'known';
+const STATUS_LABEL: Record<WordStatus, string> = { new: 'nouveau', due: 'à revoir', learning: 'en cours', known: 'acquis' };
+const FREQ_LABEL: Record<number, string> = { 1: 'essentiel', 2: 'courant', 3: 'utile' };
+
+function wordStatus(m: Module, w: Word): WordStatus {
+  const item = state.srs[wordKey(m.id, w.id)];
+  if (!item) return 'new';
+  if (item.graduated || item.step >= 3) return 'known';
+  return isDue(item, today()) ? 'due' : 'learning';
+}
+
+export function vocabScreen(catalog: Catalog, nav: Nav, m: Module): HTMLElement {
+  const words = m.lexicon?.words ?? [];
+  const counts = { new: 0, due: 0, learning: 0, known: 0 } as Record<WordStatus, number>;
+  words.forEach((w) => { counts[wordStatus(m, w)]++; });
+  const themes = Object.entries(m.lexicon?.themes ?? {});
+  const [filter, setFilter] = [vocabFilter, (f: string) => { vocabFilter = f; nav.go(moduleRoute(m.id, VOCAB_SECTION)); }];
+
+  const list = themes.map(([themeId, title]) => {
+    const inTheme = words
+      .filter((w) => w.theme === themeId)
+      .filter((w) => filter === 'all' || wordStatus(m, w) === filter)
+      .sort((a, b) => a.freq - b.freq);
+    if (!inTheme.length) return null;
+    return h('section', { class: 'vocab-theme' },
+      h('h3', null, title, h('span', { class: 'muted' }, ` · ${inTheme.length}`)),
+      h('ul', { class: 'vocab-list' }, ...inTheme.map((w) => {
+        const st = wordStatus(m, w);
+        return h('li', { class: `vocab-item st-${st}` },
+          neText(w.ne, w.rom, { audio: w.audio }),
+          h('span', { class: 'vocab-fr' }, w.fr, w.note ? h('small', { class: 'muted' }, w.note) : null),
+          h('span', { class: `freq f${w.freq}`, title: `Fréquence : ${FREQ_LABEL[w.freq]}` }, FREQ_LABEL[w.freq]),
+          h('span', { class: `pill ${st}` }, STATUS_LABEL[st]),
+        );
+      })),
+    );
+  });
+
+  const filterBtn = (id: string, label: string) => h('button', { type: 'button', class: `chip ${filter === id ? 'on' : ''}`, onclick: () => setFilter(id) }, label);
+
+  return pageWithAside(catalog, 'path', nav, summaryAside(catalog, nav),
+    moduleHeader(m, VOCAB_SECTION, nav),
+    h('section', { class: 'panel' },
+      h('p', { class: 'muted' }, 'Les mots vus dans le parcours s\'ajoutent ici automatiquement et reviennent en révision espacée (J+1, J+3, J+7…).'),
+      h('div', { class: 'stats stats-inline' },
+        h('div', { class: 'stat' }, h('span', { class: 'stat-value' }, counts.due), h('span', { class: 'stat-label' }, 'à revoir')),
+        h('div', { class: 'stat' }, h('span', { class: 'stat-value' }, counts.learning + counts.due), h('span', { class: 'stat-label' }, 'en cours')),
+        h('div', { class: 'stat' }, h('span', { class: 'stat-value' }, counts.known), h('span', { class: 'stat-label' }, 'acquis')),
+        h('div', { class: 'stat' }, h('span', { class: 'stat-value' }, counts.new), h('span', { class: 'stat-label' }, 'nouveaux')),
+      ),
+      h('div', { class: 'row' },
+        counts.due ? h('button', { type: 'button', class: 'btn btn-primary', onclick: () => nav.go(`#/session/vocab/${m.id}`) }, `Réviser (${Math.min(counts.due, 15)})`) : null,
+        counts.new ? h('button', { type: 'button', class: counts.due ? 'btn btn-ghost' : 'btn btn-primary', onclick: () => nav.go(`#/session/nouveaux/${m.id}`) }, 'Apprendre 5 nouveaux mots') : null,
+      ),
+    ),
+    h('div', { class: 'chips vocab-filters' },
+      filterBtn('all', 'Tous'), filterBtn('due', 'À revoir'), filterBtn('learning', 'En cours'), filterBtn('known', 'Acquis'), filterBtn('new', 'Nouveaux')),
+    ...list.filter(Boolean) as HTMLElement[],
+    list.every((x) => !x) ? h('p', { class: 'empty' }, 'Aucun mot dans cette catégorie.') : null,
+  );
+}
+
+let vocabFilter = 'all';
 
 // --- Cours ---------------------------------------------------------------------
 
 export function courseScreen(catalog: Catalog, m: Module, c: Chapter, nav: Nav): HTMLElement {
   return page(catalog, 'path', nav,
     h('div', { class: 'course-page' },
-      h('button', { type: 'button', class: 'btn btn-ghost btn-small back', onclick: () => nav.go('#/') }, icon('back'), 'Parcours'),
+      h('button', { type: 'button', class: 'btn btn-ghost btn-small back', onclick: () => nav.go(moduleRoute(m.id, sectionOf(m, c).id)) }, icon('back'), sectionOf(m, c).title),
       h('p', { class: 'kicker' }, m.title),
       h('h1', null, c.title),
       h('p', { class: 'chapter-summary' }, c.summary),
@@ -209,6 +344,11 @@ function exerciseSummary(ex: Exercise): Node {
     case 'kripketruth': return h('span', null, `Vrai ou faux au monde ${ex.world} : `, formula(ex.sentences[0]), ex.sentences.length > 1 ? '…' : '');
     case 'kripkebuild': return h('span', null, 'Construire un modèle de Kripke pour ', formula([...ex.true, ...ex.false].join(', ')));
     case 'proof': return h('span', null, ex.justifyOnly ? 'Justifier la preuve de ' : 'Démontrer ', formula(`${ex.premises.join(', ')}`), ' ⊢ ', formula(ex.conclusion));
+    case 'translate': case 'wordbank': case 'choose': case 'cloze': case 'listen':
+      return h('span', null, h('span', { lang: 'ne' }, ex.ne.replace('___', '…')), ` — ${ex.fr}`);
+    case 'pairs': return h('span', null, `Associer ${ex.words.length} mots`);
+    case 'glyph': return h('span', null, 'Lire ', h('span', { lang: 'ne' }, ex.ne));
+    case 'vocab': return h('span', null, `Mot : ${ex.word}`);
   }
 }
 
@@ -227,7 +367,7 @@ export function reviewScreen(catalog: Catalog, nav: Nav): HTMLElement {
   const byChapter = new Map<string, string[]>();
   for (const k of errors) {
     const ref = catalog.exercises.get(k)!;
-    const title = ref.chapter.title;
+    const title = catalog.modules.length > 1 ? `${ref.module.title} · ${ref.chapter.title}` : ref.chapter.title;
     byChapter.set(title, [...(byChapter.get(title) ?? []), k]);
   }
 
@@ -241,7 +381,12 @@ export function reviewScreen(catalog: Catalog, nav: Nav): HTMLElement {
         h('div', { class: 'stat' }, h('span', { class: 'stat-value' }, graduated), h('span', { class: 'stat-label' }, 'acquis durablement')),
       ),
       due.length
-        ? h('button', { type: 'button', class: 'btn btn-primary', onclick: () => nav.go('#/session/revision') }, `Commencer la révision (${Math.min(due.length, 12)})`)
+        ? h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'btn btn-primary', onclick: () => nav.go('#/session/revision') }, `Tout réviser (${Math.min(due.length, 12)})`),
+          ...catalog.modules.length > 1 ? catalog.modules.map((m) => {
+            const n = dueKeys(catalog, undefined, m.id).length;
+            return n ? h('button', { type: 'button', class: 'btn btn-ghost', onclick: () => nav.go(`#/session/revision/${m.id}`) }, `${m.title} (${Math.min(n, 12)})`) : null;
+          }) : [])
         : h('p', { class: 'empty' }, learned ? 'Rien à revoir aujourd\'hui. Reviens demain !' : 'Termine une leçon : ses exercices viendront ensuite en révision.'),
     ),
     h('section', { class: 'panel' },
@@ -340,6 +485,55 @@ function googleLogo(): HTMLElement {
   return h('span', { class: 'g-logo', 'aria-hidden': 'true', html: '<svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>' });
 }
 
+/** Réglages des matières de langue : romanisation et écoute. */
+function languagePanel(rerender: () => void): HTMLElement {
+  const name = voiceName();
+  const status = h('p', { class: 'muted' }, name
+    ? `Voix népalaise détectée : ${name}. Si elle lit avec un accent anglais, désactive l'écoute.`
+    : 'Aucune voix népalaise sur cet appareil : les exercices d\'écoute sont masqués. (Sur Android, installe la voix « népali » dans les réglages de synthèse vocale.)');
+  void initSpeech().then(() => { if (!name && voiceName()) rerender(); });
+  return h('section', { class: 'panel' },
+    h('h2', null, 'Langues'),
+    toggle('Afficher la romanisation', 'Écrire la prononciation en lettres latines sous le devanagari.', state.settings.showRom, (v) => {
+      state.settings.showRom = v; saveSettings(); document.body.classList.toggle('hide-rom', !v);
+    }),
+    toggle('Écoute', 'Lire les phrases népalaises à voix haute et proposer les exercices d\'écoute.', state.settings.audio !== 'off', (v) => {
+      state.settings.audio = v ? 'auto' : 'off'; saveSettings(); rerender();
+    }),
+    status,
+    canSpeak() ? h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: () => speak('नमस्ते, तपाईंलाई कस्तो छ?') }, icon('volume'), 'Tester la voix') : null,
+  );
+}
+
+/** Signalements d'erreurs dans le contenu, enregistrés sur cet appareil. */
+function reportsPanel(rerender: () => void): HTMLElement {
+  const reports = loadReports();
+  return h('section', { class: 'panel' },
+    h('div', { class: 'panel-head' },
+      h('h2', null, `Signalements (${reports.length})`),
+      reports.length ? h('button', {
+        type: 'button', class: 'btn btn-ghost btn-small',
+        onclick: () => {
+          const blob = new Blob([exportReports()], { type: 'application/json' });
+          const a = h('a', { href: URL.createObjectURL(blob), download: `logique-signalements-${today()}.json` });
+          a.click();
+          URL.revokeObjectURL(a.href);
+        },
+      }, icon('download'), 'Exporter') : null,
+    ),
+    reports.length
+      ? h('ul', { class: 'report-list' }, ...reports.map((r) => h('li', null,
+        h('div', null,
+          h('strong', null, REPORT_CATEGORIES[r.category] ?? r.category),
+          h('span', { class: 'muted' }, ` · ${r.key} · ${new Date(r.at).toLocaleDateString('fr-FR')}`),
+          r.comment ? h('p', null, r.comment) : null,
+        ),
+        h('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: () => { deleteReport(r.id); rerender(); } }, 'Supprimer'),
+      )))
+      : h('p', { class: 'muted' }, 'Pendant un exercice, le drapeau en haut à droite permet de signaler une erreur. Les signalements apparaissent ici.'),
+  );
+}
+
 /** Installation sur l'appareil et mode hors ligne. */
 function appPanel(): HTMLElement {
   const st = installState();
@@ -387,7 +581,9 @@ export function settingsScreen(catalog: Catalog, nav: Nav, rerender: () => void)
       toggle('Cœurs', 'Cinq cœurs par leçon ; on en perd un à chaque erreur.', state.settings.hearts, (v) => { state.settings.hearts = v; saveSettings(); }),
       toggle('Tout débloquer', 'Accéder librement à tous les chapitres et leçons, sans condition de maîtrise.', state.settings.unlockAll, (v) => { state.settings.unlockAll = v; saveSettings(); }),
     ),
+    languagePanel(rerender),
     accountPanel(),
+    reportsPanel(rerender),
     appPanel(),
     h('section', { class: 'panel' },
       h('h2', null, 'Sauvegarde dans un fichier'),

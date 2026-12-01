@@ -10,7 +10,7 @@ const LABELS: Record<string, string> = {
   '∀': 'pour tout', '∃': 'il existe', '□': 'nécessairement', '◇': 'possiblement', '⊥': 'absurde',
 };
 
-function insert(input: HTMLInputElement, text: string): void {
+export function insert(input: HTMLInputElement, text: string): void {
   const start = input.selectionStart ?? input.value.length;
   const end = input.selectionEnd ?? input.value.length;
   input.value = input.value.slice(0, start) + text + input.value.slice(end);
@@ -19,7 +19,7 @@ function insert(input: HTMLInputElement, text: string): void {
   input.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
-function backspace(input: HTMLInputElement): void {
+export function backspace(input: HTMLInputElement): void {
   const start = input.selectionStart ?? input.value.length;
   const end = input.selectionEnd ?? input.value.length;
   if (start === end && start === 0) return;
@@ -31,11 +31,11 @@ function backspace(input: HTMLInputElement): void {
 
 // Sur écran tactile, le clavier natif du téléphone cacherait le clavier de symboles :
 // par défaut on le désactive (inputmode="none"), et une touche permet de le rappeler.
-const isTouch = () => typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+export const isTouch = () => typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
 let nativeKeyboard = false;
-const FORMULA_INPUTS = '.formula-input, .pl-input';
+const FORMULA_INPUTS = '.formula-input, .pl-input, .deva-input';
 
-function applyInputMode(input: HTMLInputElement): void {
+export function applyInputMode(input: HTMLInputElement): void {
   if (isTouch() && !nativeKeyboard) input.setAttribute('inputmode', 'none');
   else input.removeAttribute('inputmode');
 }
@@ -80,7 +80,15 @@ export function symbolKeyboard(
     h('div', { class: 'keys' },
       ...symbols.map((s) => key(s, (i) => insert(i, s), LABELS[s], 'key-sym')),
       ...letters.map((l) => key(l, (i) => insert(i, l), undefined, 'key-letter')),
-      isTouch() ? h('button', {
+      isTouch() ? nativeKeyboardKey(get) : null,
+      key(icon('backspace'), backspace, 'Effacer', 'key-wide'),
+    ),
+  );
+}
+
+/** Touche qui affiche ou masque le clavier du téléphone (partagée par tous les claviers à l'écran). */
+export function nativeKeyboardKey(get: () => HTMLInputElement | null): HTMLElement {
+  return h('button', {
         type: 'button',
         class: `key key-native ${nativeKeyboard ? 'on' : ''}`,
         title: 'Clavier du téléphone',
@@ -96,8 +104,5 @@ export function symbolKeyboard(
           // Le changement d'inputmode ne prend effet qu'au prochain focus.
           if (input) { input.blur(); setTimeout(() => input.focus(), 30); }
         },
-      }, icon('keyboard')) : null,
-      key(icon('backspace'), backspace, 'Effacer', 'key-wide'),
-    ),
-  );
+      }, icon('keyboard'));
 }

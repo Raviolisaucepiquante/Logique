@@ -1,0 +1,154 @@
+{
+  "id": "gram1",
+  "title": "Les bases",
+  "summary": "Six fiches courtes pour comprendre les phrases des premières unités.",
+  "section": "grammaire",
+  "lessons": [
+    {
+      "id": "g1",
+      "title": "Sujet, objet, verbe",
+      "cours": [
+        {
+          "title": "Le verbe à la fin",
+          "body": "La phrase népalaise suit l'ordre **sujet – objet – verbe** (SOV) : le verbe vient **toujours en dernier**.\n\n- français : *Ram est étudiant.*\n- népali : *Ram étudiant est.* → **राम विद्यार्थी हो।**\n\nIl n'y a **pas d'article** (« un », « le ») : विद्यार्थी = « un étudiant » ou « l'étudiant ».",
+          "examples": [
+            { "ne": "राम विद्यार्थी हो।", "rom": "rām vidyārthī ho.", "fr": "Ram est étudiant." }
+          ]
+        },
+        {
+          "title": "Deux verbes « être » : हो et छ",
+          "body": "- **हो** (*ho*) **identifie** : X *est* Y (nom, métier, nationalité). मेरो नाम राम **हो**.\n- **छ** (*cha*) décrit un **état, un lieu, l'existence** : मलाई ठीक **छ** (ça va), यहाँ चिया **छ** (il y a du thé ici).\n\nAstuce : si on peut remplacer « est » par « se trouve » ou « il y a », c'est छ."
+        }
+      ],
+      "exercises": [
+        { "id": "g1-1", "type": "mcq", "prompt": "Dans une phrase népalaise, où se place le verbe ?", "choices": ["À la fin", "Au début", "Juste après le sujet"], "answer": 0 },
+        { "id": "g1-2", "type": "wordbank", "from": "fr", "ne": "राम विद्यार्थी हो।", "rom": "rām vidyārthī ho.", "fr": "Ram est étudiant.", "distractors": ["छ|cha"] },
+        { "id": "g1-3", "type": "cloze", "ne": "मेरो नाम राम ___।", "rom": "mero nām rām ___.", "fr": "Mon nom est Ram.", "choices": ["हो|ho", "छ|cha"], "answer": 0, "explanation": "On identifie (mon nom = Ram) : हो." },
+        { "id": "g1-4", "type": "cloze", "ne": "मलाई ठीक ___।", "rom": "malāī ṭhīk ___.", "fr": "Je vais bien.", "choices": ["छ|cha", "हो|ho"], "answer": 0, "explanation": "On décrit un état : छ." },
+        { "id": "g1-5", "type": "cloze", "ne": "यहाँ चिया ___।", "rom": "yahā̃ ciyā ___.", "fr": "Il y a du thé ici.", "choices": ["छ|cha", "हो|ho"], "answer": 0, "explanation": "Existence (« il y a ») : छ." },
+        { "id": "g1-6", "type": "translate", "from": "ne", "ne": "यो चिया हो।", "rom": "yo ciyā ho.", "fr": "C'est du thé.", "accept": ["ceci est du thé", "c'est le thé", "c'est un thé"] }
+      ]
+    },
+    {
+      "id": "g2",
+      "title": "Pronoms et politesse",
+      "cours": [
+        {
+          "title": "Trois façons de dire « tu »",
+          "body": "Le népali distingue des **niveaux de politesse** :\n- **तँ** (*tã*) : très familier (petits enfants, animaux, intimes). À éviter avec un adulte.\n- **तिमी** (*timī*) : familier (amis, plus jeunes que soi).\n- **तपाईं** (*tapāī̃*) : poli, la forme par défaut avec un adulte. Il sert de « vous » de politesse.\n\nPour « il / elle » : **ऊ** (*ū*, familier) et **उहाँ** (*uhā̃*, poli).",
+          "table": [
+            { "ne": "म", "rom": "ma", "fr": "je" },
+            { "ne": "तिमी", "rom": "timī", "fr": "tu" },
+            { "ne": "तपाईं", "rom": "tapāī̃", "fr": "vous (poli)" },
+            { "ne": "ऊ", "rom": "ū", "fr": "il, elle" },
+            { "ne": "उहाँ", "rom": "uhā̃", "fr": "il, elle (poli)" },
+            { "ne": "हामी", "rom": "hāmī", "fr": "nous" }
+          ]
+        },
+        {
+          "title": "Le verbe suit la politesse",
+          "body": "« Être » (identité) : **म हुँ**, **तिमी हौ**, **ऊ हो**, **हामी हौँ**, et pour la forme polie **तपाईं / उहाँ हुनुहुन्छ**.\n\nLa terminaison **-नुहुन्छ** (*-nuhuncha*) est la marque du respect : on la retrouvera avec tous les verbes."
+        }
+      ],
+      "exercises": [
+        { "id": "g2-1", "type": "mcq", "prompt": "Tu parles à un adulte que tu ne connais pas. Quel pronom choisis-tu ?", "choices": ["तपाईं (tapāī̃)", "तिमी (timī)", "तँ (tã)"], "answer": 0 },
+        { "id": "g2-2", "type": "pairs", "words": ["ma", "timi", "tapai", "hami", "uha"] },
+        { "id": "g2-3", "type": "cloze", "ne": "तपाईं विद्यार्थी ___?", "rom": "tapāī̃ vidyārthī ___?", "fr": "Êtes-vous étudiant ?", "choices": ["हुनुहुन्छ|hunuhuncha", "हुँ|hũ", "हौ|hau"], "answer": 0 },
+        { "id": "g2-4", "type": "cloze", "ne": "तिमी मेरो साथी ___।", "rom": "timī mero sāthī ___.", "fr": "Tu es mon ami.", "choices": ["हौ|hau", "हुँ|hũ", "हुनुहुन्छ|hunuhuncha"], "answer": 0 },
+        { "id": "g2-5", "type": "mcq", "prompt": "Pour parler poliment d'une personne âgée (« il »), on dit…", "choices": ["उहाँ (uhā̃)", "ऊ (ū)", "तँ (tã)"], "answer": 0 },
+        { "id": "g2-6", "type": "cloze", "ne": "हामी विद्यार्थी ___।", "rom": "hāmī vidyārthī ___.", "fr": "Nous sommes étudiants.", "choices": ["हौँ|haũ", "हुँ|hũ", "हो|ho"], "answer": 0 }
+      ]
+    },
+    {
+      "id": "g3",
+      "title": "Poser une question",
+      "cours": [
+        {
+          "title": "Pas d'inversion",
+          "body": "On ne change pas l'ordre des mots : le **mot interrogatif prend la place de la réponse**.\n\n- *मेरो नाम **राम** हो.* → *तपाईंको नाम **के** हो?*\n- *म **फ्रान्सबाट** हुँ.* → *तपाईं **कहाँबाट** हुनुहुन्छ?*\n\nPour une question **oui / non**, on garde la phrase telle quelle et on **monte la voix** à la fin. On peut aussi commencer par **के**.",
+          "table": [
+            { "ne": "के", "rom": "ke", "fr": "quoi, que" },
+            { "ne": "को", "rom": "ko", "fr": "qui" },
+            { "ne": "कहाँ", "rom": "kahā̃", "fr": "où" },
+            { "ne": "कस्तो", "rom": "kasto", "fr": "comment" }
+          ]
+        }
+      ],
+      "exercises": [
+        { "id": "g3-1", "type": "mcq", "prompt": "Comment transforme-t-on « तपाईं विद्यार्थी हुनुहुन्छ । » en question oui / non ?", "choices": ["On garde la phrase et on monte la voix à la fin", "On met le verbe au début", "On ajoute को à la fin"], "answer": 0 },
+        { "id": "g3-2", "type": "cloze", "ne": "तपाईं ___बाट हुनुहुन्छ?", "rom": "tapāī̃ ___bāṭa hunuhuncha?", "fr": "D'où venez-vous ?", "choices": ["कहाँ|kahā̃", "के|ke", "को|ko"], "answer": 0 },
+        { "id": "g3-3", "type": "wordbank", "from": "fr", "ne": "यो को हो?", "rom": "yo ko ho?", "fr": "Qui est-ce ?", "distractors": ["के|ke", "छ|cha"] },
+        { "id": "g3-4", "type": "choose", "from": "fr", "ne": "कहाँ", "rom": "kahā̃", "fr": "où", "choices": ["कहाँ|kahā̃", "के|ke", "को|ko", "कस्तो|kasto"], "answer": 0 },
+        { "id": "g3-5", "type": "translate", "from": "ne", "ne": "यो के हो?", "rom": "yo ke ho?", "fr": "Qu'est-ce que c'est ?", "accept": ["c'est quoi", "qu'est ce que c'est", "qu'est-ce que c'est que ça", "c'est quoi ça"] },
+        { "id": "g3-6", "type": "cloze", "ne": "तपाईंलाई ___ छ?", "rom": "tapāī̃lāī ___ cha?", "fr": "Comment allez-vous ?", "choices": ["कस्तो|kasto", "को|ko", "कहाँ|kahā̃"], "answer": 0 }
+      ]
+    },
+    {
+      "id": "g4",
+      "title": "La négation",
+      "cours": [
+        {
+          "title": "होइन et छैन",
+          "body": "Chaque « être » a sa négation :\n- **हो → होइन** (*hoina*) : यो चिया **होइन** (ce n'est pas du thé). Avec म : **होइनँ** (*hoinã*) : म डाक्टर **होइनँ**.\n- **छ → छैन** (*chaina*) : मलाई ठीक **छैन** (ça ne va pas) ; यहाँ पानी **छैन** (il n'y a pas d'eau ici).\n\nComme le verbe, la négation est **à la fin** de la phrase.",
+          "examples": [
+            { "ne": "म डाक्टर होइनँ।", "rom": "ma ḍākṭar hoinã.", "fr": "Je ne suis pas médecin." },
+            { "ne": "यहाँ पानी छैन।", "rom": "yahā̃ pānī chaina.", "fr": "Il n'y a pas d'eau ici." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "id": "g4-1", "type": "mcq", "prompt": "Quelle est la négation de छ (*cha*) ?", "choices": ["छैन (chaina)", "होइन (hoina)", "हुँ (hũ)"], "answer": 0 },
+        { "id": "g4-2", "type": "cloze", "ne": "म डाक्टर ___।", "rom": "ma ḍākṭar ___.", "fr": "Je ne suis pas médecin.", "choices": ["होइनँ|hoinã", "छैन|chaina", "हुँ|hũ"], "answer": 0 },
+        { "id": "g4-3", "type": "cloze", "ne": "मलाई ठीक ___।", "rom": "malāī ṭhīk ___.", "fr": "Ça ne va pas.", "choices": ["छैन|chaina", "होइन|hoina", "छ|cha"], "answer": 0 },
+        { "id": "g4-4", "type": "translate", "from": "ne", "ne": "यो चिया होइन।", "rom": "yo ciyā hoina.", "fr": "Ce n'est pas du thé.", "accept": ["ceci n'est pas du thé", "ce n'est pas le thé", "ce n'est pas un thé"] },
+        { "id": "g4-5", "type": "wordbank", "from": "fr", "ne": "यहाँ पानी छैन।", "rom": "yahā̃ pānī chaina.", "fr": "Il n'y a pas d'eau ici.", "distractors": ["होइन|hoina", "छ|cha"] },
+        { "id": "g4-6", "type": "translate", "from": "fr", "ne": "म शिक्षक होइनँ।", "rom": "ma śikṣak hoinã.", "fr": "Je ne suis pas professeur.", "accept": ["ma shikshak hoina", "ma sikshak hoina", "ma shikshak hoinan"] }
+      ]
+    },
+    {
+      "id": "g5",
+      "title": "Le possessif -को",
+      "cours": [
+        {
+          "title": "« de » = -को, après le nom",
+          "body": "La postposition **-को** (*-ko*) exprime l'appartenance. Elle se place **après** le possesseur, l'inverse du français :\n- **रामको नाम** (*rāmko nām*) : le nom **de Ram** (mot à mot « Ram-de nom »).\n\nAvec les pronoms, certaines formes sont contractées :",
+          "table": [
+            { "ne": "मेरो", "rom": "mero", "fr": "mon, ma" },
+            { "ne": "तिम्रो", "rom": "timro", "fr": "ton, ta" },
+            { "ne": "तपाईंको", "rom": "tapāī̃ko", "fr": "votre" },
+            { "ne": "हाम्रो", "rom": "hāmro", "fr": "notre" }
+          ]
+        }
+      ],
+      "exercises": [
+        { "id": "g5-1", "type": "choose", "from": "fr", "ne": "रामको नाम", "rom": "rāmko nām", "fr": "le nom de Ram", "choices": ["रामको नाम|rāmko nām", "नाम रामको|nām rāmko", "राम नामको|rām nāmko"], "answer": 0 },
+        { "id": "g5-2", "type": "cloze", "ne": "___ नाम के हो?", "rom": "___ nām ke ho?", "fr": "Quel est votre nom ?", "choices": ["तपाईंको|tapāī̃ko", "मेरो|mero", "हाम्रो|hāmro"], "answer": 0 },
+        { "id": "g5-3", "type": "pairs", "words": ["mero", "timro", "tapaiko", "hamro"] },
+        { "id": "g5-4", "type": "mcq", "prompt": "Où se place -को par rapport au possesseur ?", "choices": ["Juste après lui, collé", "Juste avant lui", "En fin de phrase"], "answer": 0 },
+        { "id": "g5-5", "type": "translate", "from": "ne", "ne": "हाम्रो देश नेपाल हो।", "rom": "hāmro deś nepāl ho.", "fr": "Notre pays est le Népal.", "accept": ["notre pays c'est le népal", "notre pays est népal"] }
+      ]
+    },
+    {
+      "id": "g6",
+      "title": "Postpositions -मा et -बाट",
+      "cours": [
+        {
+          "title": "Des « prépositions » placées après",
+          "body": "Le népali utilise des **postpositions** : elles se mettent **après** le nom, souvent collées à lui.\n- **-मा** (*-mā*) : à, dans, en → **घरमा** (à la maison), **नेपालमा** (au Népal).\n- **-बाट** (*-bāṭa*) : de, depuis → **फ्रान्सबाट** (de France), **घरबाट** (de la maison).\n- **-को** (*-ko*) : de (appartenance), vu dans la fiche précédente.",
+          "examples": [
+            { "ne": "म घरमा छु।", "rom": "ma gharmā chu.", "fr": "Je suis à la maison." },
+            { "ne": "उहाँ नेपालबाट हुनुहुन्छ।", "rom": "uhā̃ nepālbāṭa hunuhuncha.", "fr": "Il vient du Népal." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "id": "g6-1", "type": "cloze", "ne": "म घर___ छु।", "rom": "ma ghar___ chu.", "fr": "Je suis à la maison.", "choices": ["मा|mā", "बाट|bāṭa", "को|ko"], "answer": 0 },
+        { "id": "g6-2", "type": "cloze", "ne": "उहाँ नेपाल___ हुनुहुन्छ।", "rom": "uhā̃ nepāl___ hunuhuncha.", "fr": "Il vient du Népal.", "choices": ["बाट|bāṭa", "मा|mā", "को|ko"], "answer": 0 },
+        { "id": "g6-3", "type": "mcq", "prompt": "Que veut dire **नेपालमा** ?", "choices": ["au Népal", "du Népal", "le Népal de"], "answer": 0 },
+        { "id": "g6-4", "type": "wordbank", "from": "fr", "ne": "म काठमाडौंमा छु।", "rom": "ma kāṭhmāḍaũmā chu.", "fr": "Je suis à Katmandou.", "distractors": ["हुँ|hũ"] },
+        { "id": "g6-5", "type": "translate", "from": "fr", "ne": "म घरमा छु।", "rom": "ma gharmā chu.", "fr": "Je suis à la maison.", "accept": ["ma gharma chhu", "ma gharmaa chu"] },
+        { "id": "g6-6", "type": "mcq", "prompt": "Dans « म घरमा छु », pourquoi छु et pas हुँ ?", "choices": ["On indique un lieu : c'est l'« être » de l'état et du lieu", "Parce que घर est un mot poli", "Les deux sont toujours interchangeables"], "answer": 0 }
+      ]
+    }
+  ]
+}
